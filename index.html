@@ -32,6 +32,7 @@ nav button[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px var(--ink)
 footer{font-size:13px;color:var(--mut);text-align:center;padding-top:16px}
 .une{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .une article{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.stats{gap:14px}.stats button{min-height:32px;padding:0}
 @media(min-width:1000px){.une{position:fixed;right:20px;top:20px;width:300px;max-height:calc(100vh - 110px);overflow:auto}}
 </style>
 </head>
@@ -52,6 +53,7 @@ const store = {
 };
 const saved = store.get();
 const S = { view:'home', back:'home', card:null, i:0, user:null, ready:false, pseudo:'', topics:saved.topics||[], favs:saved.favs||[], items:[], saves:[], mode:'signup', msg:'' };
+let UNE = null, SEM = null, STATS = {}, TOTAL = null;
 
 // Construit le DOM sans innerHTML : les textes saisis ne sont jamais interprétés.
 function h(tag, props, ...kids){
@@ -81,8 +83,41 @@ const tile = c => h('button', {class:'card', style:'text-align:left;border-color
   h('span', {class:'tag'}, c.topic), h('h2', {}, c.fr));
 const chips = () => h('div', {class:'row chips'}, TOPICS.map(t => h('button', {'aria-pressed':String(S.topics.includes(t)), onclick:() => toggleTopic(t)}, t)));
 
-let UNE = null;
-fetch('une.json?v=' + Date.now()).then(r => r.json()).then(j => { UNE = j; render(); }).catch(() => {});
+// Compteurs : vues (clic sur « Lire l'article », une fois par navigateur), likes, sauvegardes
+const liensVisibles = () => [...(UNE?.articles || []).map(a => a.lien), ...(SEM?.dossiers || []).map(d => d.liens?.[0]?.[1])].filter(Boolean);
+async function chargerStats(){
+  if (!sb) return;
+  const liens = [...new Set(liensVisibles())];
+  if (!liens.length) return;
+  const {data, error} = await sb.rpc('stats_articles', {p_liens: liens});
+  if (error) return;
+  STATS = Object.fromEntries(data.map(r => [r.lien, r]));
+  render();
+}
+function vue(lien){
+  if (!sb || !lien) return;
+  let vus = [];
+  try { vus = JSON.parse(localStorage.getItem('tamis_vus')) || []; } catch {}
+  if (vus.includes(lien)) return;
+  vus.push(lien);
+  try { localStorage.setItem('tamis_vus', JSON.stringify(vus.slice(-500))); } catch {}
+  sb.rpc('compter_vue', {p_lien: lien}).then(() => chargerStats());
+}
+async function aimer(lien){
+  if (!S.user) return say('Connecte-toi pour aimer un article.');
+  const {error} = await sb.rpc('basculer_like', {p_lien: lien});
+  if (error) return say("Impossible d'enregistrer ton like.");
+  chargerStats();
+}
+const barre = lien => {
+  const s = STATS[lien] || {};
+  return h('div', {class:'row mut stats'},
+    h('span', {}, '👁 ' + (s.vues || 0)),
+    h('button', {class:'link', 'aria-pressed':String(!!s.aime), 'aria-label':'Aimer cet article', onclick:() => aimer(lien)}, (s.aime ? '♥ ' : '♡ ') + (s.likes || 0)),
+    h('span', {}, '🔖 ' + (s.sauvegardes || 0)));
+};
+
+fetch('une.json?v=' + Date.now()).then(r => r.json()).then(j => { UNE = j; render(); chargerStats(); }).catch(() => {});
 async function sauvegarder(a){
   if (!S.user) return say('Connecte-toi pour sauvegarder cet article.');
   const {error} = await sb.from('articles_sauvegardes').insert({user_id:S.user.id, domaine:a.domaine, titre:a.titre, resume:a.resume, lien:a.lien});
@@ -90,6 +125,7 @@ async function sauvegarder(a){
   const r = await sb.from('articles_sauvegardes').select().order('sauvegarde_le', {ascending:false});
   if (!r.error) S.saves = r.data;
   say('Article sauvegardé dans ton espace.');
+  chargerStats();
 }
 const une = () => {
   if (!UNE || !UNE.articles || !UNE.articles.length) return null;
@@ -101,17 +137,18 @@ const une = () => {
       a.auteurs && h('p', {class:'mut'}, a.auteurs), h('p', {}, a.resume),
       a.langue === 'en' && h('p', {class:'mut'}, "Résumé de l'auteur, en anglais."),
       h('div', {class:'row'},
-        h('a', {href:a.lien, target:'_blank', rel:'noopener noreferrer'}, "Lire l'article"),
-        h('button', {onclick:() => sauvegarder(a)}, 'Sauvegarder')))));
+        h('a', {href:a.lien, target:'_blank', rel:'noopener noreferrer', onclick:() => vue(a.lien)}, "Lire l'article"),
+        h('button', {onclick:() => sauvegarder(a)}, 'Sauvegarder')),
+      barre(a.lien))));
 };
 
-let SEM = null;
-fetch('semaine.json?v=' + Date.now()).then(r => r.json()).then(j => { SEM = j; render(); }).catch(() => {});
+fetch('semaine.json?v=' + Date.now()).then(r => r.json()).then(j => { SEM = j; render(); chargerStats(); }).catch(() => {});
 const dossiers = () => (SEM?.dossiers || []).filter(d => !S.topics.length || S.topics.includes(d.domaine)).map(d =>
   h('div', {class:'card'}, h('span', {class:'tag'}, d.domaine + ' · dossier de la semaine'), h('h2', {}, d.titre),
     d.auteurs && h('p', {class:'mut'}, d.auteurs), h('p', {}, d.resume),
     d.langue === 'en' && h('p', {class:'mut'}, "Résumé de l'auteur, en anglais."),
-    (d.liens || []).map(([n,u]) => h('a', {href:u, target:'_blank', rel:'noopener noreferrer'}, n))));
+    (d.liens || []).map(([n,u]) => h('a', {href:u, target:'_blank', rel:'noopener noreferrer', onclick:() => vue(d.liens[0][1])}, n)),
+    d.liens?.[0]?.[1] && barre(d.liens[0][1])));
 
 const views = {
   home: () => [ h('h1', {}, 'Tamis'), h('p', {class:'mut'}, 'Ne garder que le vrai.'),
@@ -123,7 +160,8 @@ const views = {
     (!feed().length && !dossiers().length) && h('p', {class:'mut'}, 'Les articles de ce domaine arrivent bientôt.'),
     !S.user && h('button', {class:'main', onclick:() => go('auth')}, 'Créer mon espace'),
     h('footer', {}, 'Information générale, pas un avis médical. ', h('a', {href:'legal.html'}, 'Mentions légales et confidentialité'),
-      h('div', {}, '© 2026 Vincent Potrisa. Tous droits réservés.')) ],
+      h('div', {}, '© 2026 Vincent Potrisa. Tous droits réservés.'),
+      TOTAL != null && h('div', {style:'opacity:.55;font-size:12px'}, TOTAL + ' visites')) ],
 
   about: () => [ h('h1', {}, 'Qui sommes-nous ?'),
     h('p', {}, "Tamis est un projet indépendant créé en France. Ce n'est pas un site d'actualité."),
@@ -267,14 +305,27 @@ async function load(user){
   S.favs = [...new Set([...(p.data?.favs || []), ...(guest.favs || [])])];
   S.items = it.data; S.saves = sv.data || []; S.ready = true;
   store.set({});
-  await save(); render();
+  await save(); render(); chargerStats();
 }
 
 if (sb) sb.auth.onAuthStateChange((event, session) => setTimeout(() => {
   if (event === 'PASSWORD_RECOVERY') { S.user = session.user; load(session.user); return go('newpw'); }
   if (session && S.user?.id !== session.user.id) { S.user = session.user; S.ready = false; load(session.user); if (S.view === 'auth') go('space'); }
-  if (event === 'SIGNED_OUT') { Object.assign(S, {user:null, ready:false, pseudo:'', topics:[], favs:[], items:[], saves:[]}); store.set({}); go('home'); }
+  if (event === 'SIGNED_OUT') { Object.assign(S, {user:null, ready:false, pseudo:'', topics:[], favs:[], items:[], saves:[]}); store.set({}); go('home'); chargerStats(); }
 }, 0));
+
+// Compteur de visites : une visite par navigateur et par jour
+if (sb) (async () => {
+  try {
+    const jour = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem('tamis_jour') !== jour) {
+      await sb.rpc('compter_visite');
+      localStorage.setItem('tamis_jour', jour);
+    }
+    const {data} = await sb.rpc('total_visites');
+    if (data != null) { TOTAL = data; render(); }
+  } catch {}
+})();
 render();
 </script>
 </body>
