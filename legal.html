@@ -1,0 +1,40 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tamis — Mentions légales</title><style>body{max-width:680px;margin:0 auto;padding:20px;font:16px/1.6 system-ui,sans-serif;color:#111827}h1{font-size:28px}h2{font-size:20px}a{color:#1d4ed8}</style></head><body>
+<h1>Mentions légales, confidentialité et conditions</h1>
+<h2>Mentions légales</h2>
+<p><b>Éditeur et directeur de la publication</b> : Vincent Potrisa, entrepreneur individuel (EI)</p>
+<div id="coord"></div>
+<p><b>Hébergeur du site</b> : Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis. Téléphone : +1 415 691 1573</p>
+<p>Site français. Les comptes et les données personnelles sont stockés chez un prestataire cloud, sur des serveurs situés dans l'Union européenne.</p>
+<h2>Propriété intellectuelle</h2>
+<p>© 2026 Vincent Potrisa. Site créé le 22 décembre 2026. Tous droits réservés sur les textes originaux, la présentation et le code propres à Tamis. Toute reproduction ou réutilisation substantielle sans autorisation écrite est interdite, hors exceptions prévues par la loi.</p>
+<p>Les études liées et leurs contenus restent la propriété de leurs auteurs ou éditeurs. Les noms d'universités et d'organismes appartiennent à leurs titulaires ; ils sont cités pour identifier les sources, sans affiliation, partenariat ni approbation.</p>
+<h2>Confidentialité (RGPD)</h2>
+<p>Vincent Potrisa est responsable du traitement. Tamis ne vend pas de données et ne fait pas de publicité ciblée.</p>
+<ul>
+<li><b>Compte</b> (e-mail, mot de passe haché, pseudo, et nom, e-mail, photo transmis par Google le cas échéant) : gestion du compte, base contractuelle, conservé jusqu'à sa suppression ou 2 ans sans connexion.</li>
+<li><b>Espace personnel</b> (sujets choisis, sujets gardés, liens, notes) : service demandé, base contractuelle, jusqu'à suppression.</li>
+<li><b>Journaux techniques</b> (adresse IP, date, appareil) : sécurité, intérêt légitime, 12 mois au maximum.</li>
+<li><b>Messages au contact</b> : réponse à votre demande, intérêt légitime, 3 ans après le dernier échange.</li>
+</ul>
+<p>La lecture ne demande aucun compte. N'inscrivez pas d'informations sensibles (santé, opinions, religion) dans vos notes.</p>
+<p><b>Destinataires</b> : Netlify (hébergement), un prestataire de base de données cloud (serveurs dans l'Union européenne), un réseau de diffusion de logiciels (reçoit l'adresse IP) et Google si vous choisissez sa connexion. Les transferts hors Union européenne reposent sur les clauses contractuelles types ou le cadre de protection des données UE–États-Unis.</p>
+<p><b>Vos droits</b> : accès, rectification, effacement, limitation, portabilité, opposition et directives après le décès. Le téléchargement et la suppression des données sont disponibles dans « Mon espace ». Sinon, contactez l'éditeur ; réponse sous un mois, prolongeable de deux mois si la demande est complexe. Réclamation possible auprès de la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+<p><b>Mineurs</b> : les comptes sont réservés aux 15 ans et plus.</p>
+<h2>Cookies et stockage local</h2>
+<p>Seul le stockage nécessaire au fonctionnement est utilisé : session de connexion et, sans compte, vos choix conservés sur votre appareil. Aucune mesure d'audience ni publicité.</p>
+<h2>Conditions d'utilisation</h2>
+<p><b>Objet</b> : service gratuit présentant des affirmations accompagnées d'un verdict et de sources. L'utiliser vaut acceptation de ces conditions.</p>
+<p><b>Compte et contenus</b> : le compte est personnel. Vos liens et notes restent les vôtres et sont privés. Sont interdits les contenus illicites, l'intrusion et l'extraction massive automatisée ; un manquement peut entraîner la suspension, avec indication du motif.</p>
+<p><b>Signalement</b> : contactez l'éditeur en précisant la page, le motif, votre nom et votre e-mail (règlement (UE) 2022/2065, article 16). C'est aussi le point de contact du service et l'adresse pour signaler une erreur.</p>
+<p><b>Nature des informations</b> : les dossiers sont préparés avec l'aide d'une intelligence artificielle puis validés par l'éditeur. Ils peuvent contenir des erreurs ou ne plus être à jour. Ce ne sont pas des avis médicaux, financiers ou juridiques. En cas d'urgence, appelez le 15 ou le 112.</p>
+<p><b>Responsabilité et droit applicable</b> : disponibilité non garantie ; pas de responsabilité sur les sites tiers, sans limiter les droits légaux des consommateurs. Les changements importants sont annoncés aux titulaires d'un compte. Droit français.</p>
+<p><a href="index.html">← Retour à Tamis</a></p>
+<script src="config.js"></script>
+<script>
+const L = (window.TAMIS || {}).legal || {};
+for (const [k, label] of [['adresse','Adresse'],['email','E-mail'],['telephone','Téléphone'],['siret','SIRET'],['tva','TVA']]) {
+  if (!L[k]) continue;
+  const d = document.createElement('div'); d.textContent = label + ' : ' + L[k];
+  document.getElementById('coord').append(d);
+}
+</script></body></html>

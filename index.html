@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tamis — Ne garder que le vrai</title>
+<meta name="description" content="Des idées reçues passées au tamis de la recherche, avec les études à l'appui.">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#d1d5db;--bg:#f6f7f9;--blue:#1d4ed8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:620px;margin:0 auto;padding:20px 16px 110px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:34px;line-height:1.1}h2{margin:0;font-size:20px;line-height:1.3}h3{margin:8px 0 0;font-size:15px}
+p{margin:0}a{color:var(--blue)}.mut{color:var(--mut);font-size:14px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:0 16px;border:1px solid var(--ink);border-radius:12px;background:#fff}
+button.main{background:var(--ink);color:#fff;font-weight:600;min-height:52px}
+button.link{border:0;background:none;color:var(--mut);text-decoration:underline}
+input,textarea{width:100%;padding:12px 14px;border:1px solid #9ca3af;border-radius:12px;background:#fff}
+input[type=checkbox]{width:auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tag{font-size:13px;font-weight:600;color:var(--blue)}
+.badge{align-self:flex-start;padding:4px 12px;border-radius:20px;color:#fff;font-weight:700;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>.grow{flex:1}
+.chips button{border-radius:22px;border-color:#9ca3af;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.swipe{min-height:52vh;touch-action:pan-y;user-select:none;justify-content:space-between;transition:transform .15s}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:0 2px;font-size:13px;border:0;border-radius:0;min-height:58px;font-weight:600;color:var(--mut)}
+nav button[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px var(--ink)}
+.msg{background:#eef2ff;border-radius:12px;padding:10px 14px;font-size:14px}
+footer{font-size:13px;color:var(--mut);text-align:center;padding-top:16px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="cards.js"></script>
+<script>
+const C = window.TAMIS, CARDS = window.CARDS;
+const sb = C.supabaseUrl && C.supabaseKey && window.supabase ? window.supabase.createClient(C.supabaseUrl, C.supabaseKey) : null;
+const COLORS = {'Confirmé':'#1d4ed8','En partie vrai':'#b45309','Pas prouvé':'#4b5563','Faux':'#b91c1c'};
+const TOPICS = [...new Set(CARDS.map(c => c.topic))];
+const store = {
+  get(){ try { return JSON.parse(localStorage.getItem('tamis')) || {}; } catch { return {}; } },
+  set(v){ try { localStorage.setItem('tamis', JSON.stringify(v)); } catch {} }
+};
+const saved = store.get();
+const S = { view:'home', back:'home', card:null, i:0, user:null, ready:false, pseudo:'', topics:saved.topics||[], favs:saved.favs||[], items:[], mode:'signup', msg:'' };
+
+// Construit le DOM sans innerHTML : les textes saisis ne sont jamais interprétés.
+function h(tag, props, ...kids){
+  const el = document.createElement(tag);
+  for (const [k,v] of Object.entries(props||{})) {
+    if (k.startsWith('on')) el[k] = v;
+    else if (v !== false && v != null) el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat().filter(k => k || k === 0));
+  return el;
+}
+const go = (view, extra={}) => { Object.assign(S, {view, msg:''}, extra); render(); scrollTo(0,0); };
+const say = msg => { S.msg = msg; render(); };
+
+async function save(){
+  if (!S.user) return store.set({topics:S.topics, favs:S.favs});
+  if (!S.ready) return say("Ton espace n'est pas encore chargé. Recharge la page.");
+  const {error} = await sb.from('profiles').upsert({id:S.user.id, pseudo:S.pseudo, topics:S.topics, favs:S.favs});
+  if (error) say("Enregistrement impossible. Vérifie ta connexion.");
+}
+function toggleFav(id){ S.favs = S.favs.includes(id) ? S.favs.filter(x => x!==id) : [...S.favs, id]; render(); save(); }
+function toggleTopic(t){ S.topics = S.topics.includes(t) ? S.topics.filter(x => x!==t) : [...S.topics, t]; S.i = 0; render(); save(); }
+const feed = () => CARDS.filter(c => !S.topics.length || S.topics.includes(c.topic));
+const open = c => go('card', {card:c, back:S.view});
+const badge = c => h('span', {class:'badge', style:'background:'+COLORS[c.verdict]}, c.verdict);
+const tile = c => h('button', {class:'card', style:'text-align:left;border-color:var(--line)', onclick:() => open(c)},
+  h('span', {class:'tag'}, c.topic), h('h2', {}, c.fr));
+const chips = () => h('div', {class:'row chips'}, TOPICS.map(t => h('button', {'aria-pressed':String(S.topics.includes(t)), onclick:() => toggleTopic(t)}, t)));
+
+const views = {
+  home: () => [ h('h1', {}, 'Tamis'), h('p', {class:'mut'}, 'Ne garder que le vrai.'),
+    h('div', {class:'card'}, h('h2', {}, 'La vie, éclairée par la recherche'),
+      h('p', {}, "Ce n'est pas un site d'actualité : nous traitons des questions de la vie, études scientifiques à l'appui."),
+      h('button', {onclick:() => go('about')}, 'Qui sommes-nous ?')),
+    chips(), feed().map(tile),
+    !S.user && h('button', {class:'main', onclick:() => go('auth')}, 'Créer mon espace'),
+    h('footer', {}, 'Information générale, pas un avis médical. ', h('a', {href:'legal.html'}, 'Mentions légales et confidentialité'),
+      h('div', {}, '© 2026 Vincent Potrisa. Tous droits réservés.')) ],
+
+  about: () => [ h('h1', {}, 'Qui sommes-nous ?'),
+    h('p', {}, "Tamis est un projet indépendant créé en France. Ce n'est pas un site d'actualité."),
+    h('p', {}, "Nous partons de questions de la vie (vieillir, manger, bouger, travailler, les écrans) et nous les passons au tamis de la recherche scientifique."),
+    h('h3', {}, 'Comment nous travaillons'),
+    h('p', {}, "Nous résumons en français des travaux souvent publiés en anglais, avec un verdict, ses limites et les liens pour vérifier. La rédaction est assistée par une intelligence artificielle, puis validée par l'éditeur."),
+    h('h3', {}, "D'où viennent les études"),
+    h('p', {}, 'Parmi les signataires des études citées figurent des chercheurs de :'),
+    h('ul', {}, ["Université d'Oxford (écrans, visites à domicile)", 'University College London (démence, alimentation, visites à domicile)', 'Université de Glasgow (football)', 'Université de Sydney (chutes, marche)', 'Université de Warwick (football)', 'Victoria University, Australie (course à pied)', 'Yale Law School (visites à domicile)'].map(x => h('li', {}, x))),
+    h('p', {class:'mut'}, "Ces établissements sont cités uniquement pour identifier l'origine des travaux, au moment de leur publication. Tamis n'est ni affilié à eux, ni leur partenaire, et ils n'ont ni relu ni approuvé ce site."),
+    h('button', {class:'main', onclick:() => go('home')}, 'Voir les sujets') ],
+
+  swipe: () => {
+    const list = feed(), c = list[S.i];
+    if (!c) return [ h('h2', {}, 'Tu as tout vu.'), h('button', {onclick:() => go('swipe', {i:0})}, 'Recommencer') ];
+    const next = keep => { if (keep && !S.favs.includes(c.id)) { S.favs = [...S.favs, c.id]; save(); } S.i++; render(); };
+    let x = null;
+    const el = h('div', {class:'card swipe'},
+      h('span', {class:'tag'}, c.topic + ' · ' + (S.i+1) + '/' + list.length),
+      h('h1', {}, c.fr),
+      h('button', {class:'main', onclick:() => open(c)}, 'Ouvrir le dossier'));
+    el.onpointerdown = e => { x = e.clientX; };
+    el.onpointermove = e => { if (x !== null) el.style.transform = `translateX(${e.clientX-x}px)`; };
+    el.onpointercancel = () => { x = null; el.style.transform = ''; };
+    el.onpointerup = e => { if (x === null) return; const d = e.clientX - x; x = null; el.style.transform = ''; if (d > 70) next(true); else if (d < -70) next(false); };
+    return [ el, h('div', {class:'row'}, h('button', {class:'grow', onclick:() => next(false)}, '← Passer'), h('button', {class:'grow', onclick:() => next(true)}, 'Garder →')) ];
+  },
+
+  card: () => { const c = S.card; return [
+    h('div', {class:'row'}, h('button', {onclick:() => go(S.back)}, '← Retour'), h('span', {class:'grow'}),
+      h('button', {onclick:() => toggleFav(c.id)}, S.favs.includes(c.id) ? '★ Gardé' : '☆ Garder')),
+    badge(c), h('h2', {}, c.fr),
+    h('h3', {}, 'Ce que montre la recherche'), h('p', {}, c.finding),
+    h('h3', {}, 'Les limites'), h('p', {}, c.limit),
+    h('h3', {}, 'Les études'), c.links.map(([n,u]) => h('a', {href:u, target:'_blank', rel:'noopener'}, n)),
+    h('p', {class:'mut'}, "La plupart des études sont en anglais. La traduction de votre navigateur peut vous aider.") ]; },
+
+  space: () => {
+    const favs = CARDS.filter(c => S.favs.includes(c.id));
+    const out = [ h('h1', {}, S.user ? 'Salut ' + (S.pseudo || 'toi') : 'Mon espace') ];
+    if (S.user) {
+      const field = h('textarea', {rows:2, maxlength:2000, placeholder:'Colle un lien ou écris une note', 'aria-label':'Lien ou note'});
+      const add = async () => {
+        const content = field.value.trim(); if (!content) return;
+        const {data, error} = await sb.from('items').insert({content}).select().single();
+        if (error) return alert("Impossible d'enregistrer. Réessaie.");
+        S.items.unshift(data); render();
+      };
+      out.push(field, h('button', {class:'main', onclick:add}, 'Ajouter'),
+        S.items.map(it => h('div', {class:'card'},
+          /^https?:\/\/\S+$/i.test(it.content)
+            ? h('a', {href:it.content, target:'_blank', rel:'noopener noreferrer', style:'word-break:break-all'}, it.content)
+            : h('p', {style:'white-space:pre-wrap;word-break:break-word'}, it.content),
+          h('button', {class:'link', style:'align-self:flex-end', onclick:async () => {
+            if (!confirm('Supprimer cet élément ?')) return;
+            const {error} = await sb.from('items').delete().eq('id', it.id);
+            if (error) return alert('Suppression impossible.');
+            S.items = S.items.filter(x => x.id !== it.id); render(); }}, 'Supprimer'))));
+    } else out.push(h('div', {class:'card'}, h('p', {}, sb ? 'Crée ton espace pour retrouver tes sujets partout, avec tes liens et tes notes.' : 'Les comptes ouvrent bientôt. Tes sujets gardés restent sur cet appareil.'),
+      sb && h('button', {class:'main', onclick:() => go('auth')}, 'Créer mon espace ou me connecter')));
+    out.push(h('h3', {}, 'Mes sujets gardés'), favs.length ? favs.map(tile) : h('p', {class:'mut'}, 'Aucun pour le moment. Touche ☆ sur un sujet.'));
+    if (S.user) out.push(h('div', {class:'row'},
+      h('button', {class:'link', onclick:() => sb.auth.signOut()}, 'Me déconnecter'),
+      h('button', {class:'link', onclick:exportData}, 'Télécharger mes données'),
+      h('button', {class:'link', onclick:deleteAccount}, 'Supprimer mon compte')));
+    return out;
+  },
+
+  auth: () => {
+    if (!sb) return [ h('h2', {}, 'Les comptes ouvrent bientôt.'), h('button', {onclick:() => go('home')}, 'Retour') ];
+    const signup = S.mode === 'signup';
+    const pseudo = h('input', {placeholder:'Pseudo', maxlength:30, autocomplete:'nickname', 'aria-label':'Pseudo', required:true});
+    const email = h('input', {type:'email', placeholder:'Adresse e-mail', autocomplete:'email', 'aria-label':'Adresse e-mail', required:true});
+    const pw = h('input', {type:'password', placeholder:'Mot de passe (8 caractères min.)', minlength:8, autocomplete:signup?'new-password':'current-password', 'aria-label':'Mot de passe', required:true});
+    const ok = h('input', {type:'checkbox', required:true});
+    const note = h('p', {class:'msg', role:'status', hidden:true});
+    const tell = t => { note.textContent = t; note.hidden = false; };
+    const form = h('form', {style:'display:flex;flex-direction:column;gap:12px', onsubmit:async e => {
+      e.preventDefault();
+      const creds = {email:email.value.trim(), password:pw.value};
+      const {data, error} = signup
+        ? await sb.auth.signUp({...creds, options:{data:{pseudo:pseudo.value.trim()}, emailRedirectTo:location.origin}})
+        : await sb.auth.signInWithPassword(creds);
+      if (error) return tell(signup ? "Inscription impossible : vérifie l'e-mail et le mot de passe." : 'E-mail ou mot de passe incorrect, ou e-mail non confirmé.');
+      if (signup && !data.session) tell('Regarde ta boîte mail pour confirmer ton adresse.');
+    }}, signup && pseudo, email, pw,
+      signup && h('label', {class:'mut'}, ok, " J'ai 15 ans ou plus et j'accepte les ", h('a', {href:'legal.html'}, 'conditions'), '.'),
+      h('button', {class:'main', type:'submit'}, signup ? 'Créer mon espace' : 'Me connecter'));
+    return [ h('h1', {}, signup ? 'Ton espace' : 'Content de te revoir'),
+      C.googleLogin && h('button', {onclick:() => sb.auth.signInWithOAuth({provider:'google', options:{redirectTo:location.origin}})}, 'Continuer avec Google'),
+      C.googleLogin && h('p', {class:'mut'}, 'Avec Google, tu confirmes avoir 15 ans ou plus et accepter les conditions.'),
+      form, note,
+      h('button', {class:'link', onclick:() => go('auth', {mode:signup?'login':'signup'})}, signup ? "J'ai déjà un compte" : 'Créer un compte'),
+      !signup && h('button', {class:'link', onclick:async () => {
+        if (!email.value) return tell("Écris d'abord ton adresse e-mail.");
+        await sb.auth.resetPasswordForEmail(email.value.trim(), {redirectTo:location.origin});
+        tell('Si un compte existe, un e-mail vient de partir.');
+      }}, 'Mot de passe oublié') ];
+  },
+
+  newpw: () => {
+    const pw = h('input', {type:'password', minlength:8, placeholder:'Nouveau mot de passe', autocomplete:'new-password', 'aria-label':'Nouveau mot de passe'});
+    return [ h('h2', {}, 'Choisis un nouveau mot de passe'), pw, h('button', {class:'main', onclick:async () => {
+      const {error} = await sb.auth.updateUser({password:pw.value});
+      if (error) return say('Mot de passe refusé : 8 caractères minimum.');
+      go('space');
+    }}, 'Enregistrer') ];
+  }
+};
+
+function exportData(){
+  const data = {email:S.user.email, pseudo:S.pseudo, sujets:S.topics, gardes:S.favs, liensEtNotes:S.items};
+  const a = h('a', {href:URL.createObjectURL(new Blob([JSON.stringify(data,null,2)], {type:'application/json'})), download:'mes-donnees-tamis.json'});
+  a.click();
+}
+async function deleteAccount(){
+  if (!confirm('Supprimer définitivement ton compte et tes données ?')) return;
+  const {error} = await sb.rpc('delete_account');
+  if (error) return alert('Suppression impossible. Écris au contact indiqué dans les mentions légales.');
+  await sb.auth.signOut({scope:'local'});
+}
+
+function render(){
+  document.getElementById('app').replaceChildren(...[S.msg && h('p', {class:'msg', role:'status'}, S.msg), views[S.view]()].flat(3).filter(Boolean));
+  document.getElementById('nav').replaceChildren(...[['home','Accueil'],['swipe','Swiper'],['space','Mon espace'],['about','À propos']].map(([v,l]) =>
+    h('button', {'aria-current':S.view===v && 'page', onclick:() => go(v)}, l)));
+}
+
+async function load(user){
+  const guest = store.get();
+  const [p, it] = await Promise.all([
+    sb.from('profiles').select().eq('id', user.id).maybeSingle(),
+    sb.from('items').select().order('created_at', {ascending:false})
+  ]);
+  if (S.user?.id !== user.id) return;
+  if (p.error || it.error) return say('Impossible de charger ton espace. Recharge la page.');
+  S.pseudo = p.data?.pseudo || user.user_metadata?.pseudo || user.user_metadata?.full_name?.split(' ')[0]?.slice(0,30) || '';
+  S.topics = p.data?.topics?.length ? p.data.topics : (guest.topics || []);
+  S.favs = [...new Set([...(p.data?.favs || []), ...(guest.favs || [])])];
+  S.items = it.data; S.ready = true;
+  store.set({});
+  await save(); render();
+}
+
+if (sb) sb.auth.onAuthStateChange((event, session) => setTimeout(() => {
+  if (event === 'PASSWORD_RECOVERY') { S.user = session.user; load(session.user); return go('newpw'); }
+  if (session && S.user?.id !== session.user.id) { S.user = session.user; S.ready = false; load(session.user); if (S.view === 'auth') go('space'); }
+  if (event === 'SIGNED_OUT') { Object.assign(S, {user:null, ready:false, pseudo:'', topics:[], favs:[], items:[]}); store.set({}); go('home'); }
+}, 0));
+render();
+</script>
+</body>
+</html>
