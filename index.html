@@ -45,7 +45,7 @@ footer{font-size:13px;color:var(--mut);text-align:center;padding-top:16px}
 const C = window.TAMIS, CARDS = window.CARDS;
 const sb = C.supabaseUrl && C.supabaseKey && window.supabase ? window.supabase.createClient(C.supabaseUrl, C.supabaseKey) : null;
 const COLORS = {'Confirmé':'#1d4ed8','En partie vrai':'#b45309','Pas prouvé':'#4b5563','Faux':'#b91c1c'};
-const TOPICS = [...new Set(CARDS.map(c => c.topic))];
+const TOPICS = ['Vieillissement','Histoire et géopolitique','Finance','Médecine','Bien-être','IA et monde du travail','Sport'];
 const store = {
   get(){ try { return JSON.parse(localStorage.getItem('tamis')) || {}; } catch { return {}; } },
   set(v){ try { localStorage.setItem('tamis', JSON.stringify(v)); } catch {} }
@@ -99,6 +99,7 @@ const une = () => {
     UNE.articles.map(a => h('article', {},
       h('span', {class:'tag'}, a.domaine), h('h3', {style:'margin:0'}, a.titre),
       a.auteurs && h('p', {class:'mut'}, a.auteurs), h('p', {}, a.resume),
+      a.langue === 'en' && h('p', {class:'mut'}, "Résumé de l'auteur, en anglais."),
       h('div', {class:'row'},
         h('a', {href:a.lien, target:'_blank', rel:'noopener noreferrer'}, "Lire l'article"),
         h('button', {onclick:() => sauvegarder(a)}, 'Sauvegarder')))));
@@ -109,7 +110,8 @@ const views = {
     h('div', {class:'card'}, h('h2', {}, 'La vie, éclairée par la recherche'),
       h('p', {}, "Ce n'est pas un site d'actualité : nous traitons des questions de la vie, études scientifiques à l'appui."),
       h('button', {onclick:() => go('about')}, 'Qui sommes-nous ?')),
-    une(), chips(), feed().map(tile),
+    une(), chips(),
+    feed().length ? feed().map(tile) : h('p', {class:'mut'}, 'Les fiches de ce domaine arrivent bientôt. Retrouve déjà les articles À la une.'),
     !S.user && h('button', {class:'main', onclick:() => go('auth')}, 'Créer mon espace'),
     h('footer', {}, 'Information générale, pas un avis médical. ', h('a', {href:'legal.html'}, 'Mentions légales et confidentialité'),
       h('div', {}, '© 2026 Vincent Potrisa. Tous droits réservés.')) ],
