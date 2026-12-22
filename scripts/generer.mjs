@@ -56,7 +56,7 @@ async function chercher(d, jours) {
 
 const semaine = lire('semaine.json', {semaine: '', dossiers: []});
 const une = lire('une.json', {date: '', articles: []});
-const refaire = lundi || semaine.dossiers.length === 0;
+const refaire = lundi || process.env.FORCE === '1' || semaine.dossiers.length === 0;
 const listes = {};
 
 for (const d of DOMAINES) {
@@ -67,7 +67,13 @@ for (const d of DOMAINES) {
 if (refaire) {
   const dossiers = [];
   for (const d of DOMAINES) {
-    const choix = listes[d.nom].slice(0, 2);
+    const nb = d.nom === 'Médecine' ? 6 : 5;
+    const parSource = {};
+    const choix = listes[d.nom].filter(w => {
+      const s = w.primary_location?.source?.display_name || '?';
+      parSource[s] = (parSource[s] || 0) + 1;
+      return parSource[s] <= 2;
+    }).slice(0, nb);
     if (!choix.length) { dossiers.push(...semaine.dossiers.filter(x => x.domaine === d.nom)); continue; }
     for (const w of choix) dossiers.push({domaine: d.nom, titre: w.title, auteurs: auteurs(w),
       resume: coupe(texte(w.abstract_inverted_index), 900), langue: 'en',
