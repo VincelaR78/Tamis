@@ -1,112 +1,472 @@
 {
-  "semaine": "2026-12-21",
+  "semaine": "2026-12-22",
   "dossiers": [
     {
       "domaine": "Vieillissement",
-      "titre": "Mesurer l'âge biologique : les nouvelles horloges du corps",
-      "resume": "Plusieurs travaux récents tentent de lire l'âge biologique dans l'ADN, les protéines et les métabolites. Une analyse de Nature Aging étudie la hiérarchie temporelle du vieillissement épigénétique. Une autre, dans npj Aging, cartographie l'architecture génétique commune des horloges épigénétiques, protéomiques et métabolomiques. Ces outils servent à la recherche. Ils ne sont pas des tests grand public.",
+      "titre": "The impact of biological mechanisms of aging on response variability to resistance training in older adults (BRIO): design and methods of a randomized, placebo-controlled trial",
+      "auteurs": "Arion Mete, Amanda Tweed, Arjun Menon et coll. · Tufts University, Jean Mayer Human Nutrition Research Center on Aging · GeroScience · 2026-12-09",
+      "resume": "In response to a National Institute on Aging workshop, subsequent white paper, and Request for Applications focused on exercise response heterogeneity (RFA-AG-24-045), we developed the hypothesis that biological mechanisms of aging, particularly cellular senescence and DNA methylation (DNAm) patterns, contribute to exercise response heterogeneity (ERH). The primary objective of the Biological Mechanisms of Aging on Response Variability to Resistance Exercise Training in Older Adults (BRIO) study is to examine the extent to which biological mechanisms of aging, together with clinical (e.g., comorbid conditions, medications) and behavioral (e.g., physical activity, nutrition, sleep) factors, contribute to variability in physical function and insulin sensitivity following resistance exercise training in older adults.",
+      "langue": "en",
       "liens": [
-        ["Nature Aging, articles 2026 (accès libre pour plusieurs)", "https://www.nature.com/nataging/articles?year=2026"],
-        ["npj Aging, articles de recherche", "https://www.nature.com/npjamd/research-articles"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1007/s11357-026-02709-7"
+        ]
       ]
     },
     {
       "domaine": "Vieillissement",
-      "titre": "Un médicament contre l'obésité ralentit-il le vieillissement chez la souris ?",
-      "resume": "Dans Nature (accès libre, 2 sept. 2026), un traitement au sémaglutide de 3 mois, débuté tard chez des souris femelles, a amélioré les fonctions physiologiques, atténué des marqueurs du vieillissement et prolongé la durée de vie. C'est un résultat animal : rien ne prouve qu'il se transpose à l'humain.",
+      "titre": "Ageing and food well-being: Insights from older adults in India",
+      "auteurs": "Saranya P S, Sanju Kaladharan, G Rejikumar et coll. · Amrita Vishwa Vidyapeetham · Acta Psychologica · 2026-12-10",
+      "resume": "Food well-being (FWB) refers to a positive psychological, physical, emotional, and social relationship with food at both individual and societal levels. Existing FWB research largely treats the consumer as a stable subject and says little about how well-being is produced when sensory, physical, cognitive, and social capacities change with age. This study examines how older adults in urban India perceive, experience, and navigate contemporary commercial and digital food environments in relation to FWB. A qualitative research design was employed using semi-structured interviews with 19 adults aged 60 years and above who were familiar with restaurants and food delivery platforms.",
+      "langue": "en",
       "liens": [
-        ["Nature, articles sur le vieillissement", "https://www.nature.com/subjects/ageing/nature"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1016/j.actpsy.2026.108296"
+        ]
+      ]
+    },
+    {
+      "domaine": "Vieillissement",
+      "titre": "Functional validation of human genetic variants linked to ageing-related phenotypes using mouse models",
+      "auteurs": "Toluwanimi Victory Afolayan, Joris Deelen · University of Cologne, Cologne Excellence Cluster on Cellular Stress Responses in Aging Associated Diseases · Essays in Biochemistry · 2026-12-07",
+      "resume": "Ageing is a multifactorial process associated with loss of function and increased susceptibility to diseases and death. Human genetic studies, including genome-wide association studies and whole-genome/exome sequencing studies of long-lived individuals, have identified a number of genetic variants linked to lifespan, healthspan, and longevity. However, it has proven challenging to translate these associations into biological mechanisms, as only few studies have provided functional validation of the identified variants. Mouse models serve as a useful biological model to bridge this gap by allowing functional investigation of human variants in vivo. In this review, we discuss the experimental framework that can be used for in vivo functional characterisation of human genetic variants associated with ageing-related phenotypes in mice.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1042/ebc20260038"
+        ]
+      ]
+    },
+    {
+      "domaine": "Vieillissement",
+      "titre": "Ageing playfully: a call for a gerontological focus on play in old age",
+      "auteurs": "Carrie Ryan, Moïse Roche, Paul F. D. Higgs · University College London, University of Liverpool · Ageing and Society · 2026-12-21",
+      "resume": "Play is important to older people across cultures yet remains overlooked in gerontological scholarship. This article argues that gerontology has internalized 19th- and 20th-century discourses that positioned play in old age as frivolous, childish and a waste of time. When the discipline has taken older people’s play seriously, it is largely when play is instrumentalized for more ‘serious’ ends like physical or cognitive health. This article contests the view that play matters only when it is linked to healthy ageing. Instead, it argues that all types of play are socially significant in old age, and that a gerontological focus on play in old age will help tell new, surprising stories about later life.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1017/s0144686x26101159"
+        ]
+      ]
+    },
+    {
+      "domaine": "Vieillissement",
+      "titre": "Association between social capital and the quality of life in older adults",
+      "auteurs": "Rozhan Khezri, Tahereh Rahimi, Parsa Dehghani et coll. · Iran University of Medical Sciences, Jahrom University of Medical Sciences · PLoS ONE · 2026-12-18",
+      "resume": "INTRODUCTION: Identifying factors associated with the quality of life (QOL) of older adults is essential, as geographical and cultural contexts may substantially influence these associations. This study aimed to examine the relationship between social capital and QOL among older adults living in Iran. METHODS: A cross-sectional study was conducted in Jahrom, southern Iran, and included 268 adults aged 60 years and older recruited through local health centers. QOL was assessed using the Leiden-Padua (LEIPAD) questionnaire, and social capital was measured using the Bullen Social Capital Questionnaire. Multivariable logistic regression was used to estimate adjusted odds ratios and 95% confidence intervals for the association between quality of life and social capital, adjusting for confounding variables. RESULTS: The mean age of the participants was 66.62 ± 6.09 years, and 50% were men.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1371/journal.pone.0358281"
+        ]
       ]
     },
     {
       "domaine": "Histoire et géopolitique",
-      "titre": "La fin du roi dollar ? Un entretien avec l'historien-économiste Barry Eichengreen",
-      "resume": "Le Groupe d'études géopolitiques publie des documents de travail d'économistes et d'historiens. Un entretien de fév. 2026 avec Barry Eichengreen interroge la place du dollar dans le système monétaire. Le même site propose un texte sur la géopolitique de la guerre froide vue par Galula.",
+      "titre": "The emerging geopolitics of sustainable aviation fuel: Policy architectures, book-and-claim and european strategic dependencies",
+      "auteurs": "Luiz Moreira Coelho, Ana Maria Paula Rosa, Aleanna Luzia Melo Buarque Lira et coll. · Universidade Federal da Paraíba · Energy Policy · 2026-11-11",
+      "resume": "Sustainable Aviation Fuel (SAF) is becoming a strategic component of aviation decarbonization, but its expansion depends on technological, economic, institutional, and resource conditions. This study compares the combinations of policy instruments, structural production characteristics, and market-governance arrangements observed in the European Union, the United States, the United Kingdom, Japan, Singapore, and Brazil, and considers the potential strategic vulnerabilities these configurations suggest, particularly for the European Union. The comparative qualitative policy analysis draws on peer-reviewed literature, legislation, regulatory documents, and institutional sources, organized through a single four-part framework: policy-instrument mix; structural production conditions; market and governance conditions; and potential strategic vulnerabilities.",
+      "langue": "en",
       "liens": [
-        ["Groupe d'études géopolitiques, documents de travail", "https://geopolitique.eu/en/geg-themes/working-papers/"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1016/j.enpol.2026.115692"
+        ]
       ]
     },
     {
       "domaine": "Histoire et géopolitique",
-      "titre": "Quand la géopolitique pèse sur la science : l'exemple des collaborations États-Unis–Chine",
-      "resume": "Deux expériences randomisées, menées auprès de décideurs et de scientifiques américains, montrent que des considérations géopolitiques influencent les évaluations de projets de collaboration internationale. Les auteurs viennent de Northwestern et de l'Université de Californie à San Diego. Il s'agit d'une version de travail, non encore publiée en revue.",
+      "titre": "Tromelin Island: History, Geopolitics and Literature",
+      "auteurs": "Kumari R. Issur · University of Mauritius · Public Humanities · 2026-12-14",
+      "resume": "This article aims to shed light on Tromelin Island, its history, and the geopolitics that have resulted in today’s indetermination regarding its status. I unravel the French government’s strategies as well as its inconsistencies in staking a claim over the island. I examine in particular the wording of the 1814 Treaty of Paris, which is at the root of today’s political deadlock between Mauritius and France. I further explore the role played by Tromelin Island in France and the UK’s scramble for the Indian Ocean, which is far from having yielded all its secrets. I also uncover the ways in which literary narratives on Tromelin Island—particularly Irène Frain’s novel Les naufragés de l’île Tromelin —are instrumental in shaping the worldview pertaining to its continued colonization.",
+      "langue": "en",
       "liens": [
-        ["Document de travail WP-26-15 (Northwestern IPR)", "https://www.ipr.northwestern.edu/documents/working-papers/2026/wp-26-15.pdf"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1017/pub.2026.10297"
+        ]
+      ]
+    },
+    {
+      "domaine": "Histoire et géopolitique",
+      "titre": "The Concept of Electromagnetic Fluctuations as a Model for Interpreting Historical Dynamics",
+      "auteurs": "Mykyta Olegovych Kartashov, Olena Mykhailivna Sapytska · Volodymyr Dahl East Ukrainian National University · European Science · 2026-11-23",
+      "resume": "The study examines historical transformations through the lens of the properties and patterns of electromagnetic oscillations. It explores the dynamics of specific social processes within the proposed conceptual model, which is interpreted analogously to the operation of an energy generator: society is assigned the role of the generator, while its oikoumene is defined as the spatial boundaries of the corresponding energy field. Particular attention is paid to the interaction of the energy fields of different states, the propagation of corresponding wave impulses across various societal dimensions — economic, politico-military, and sociocultural — and the mechanisms of their reciprocal responses to external energy influences.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.30890/2709-2313.2026-53-01-015"
+        ]
+      ]
+    },
+    {
+      "domaine": "Histoire et géopolitique",
+      "titre": "التحول الطاقوي في الاتحاد الأوروبي وإعادة تشكيل العلاقات الدولية: دراسة في التحولات الجيوسياسية والاستراتيجية",
+      "auteurs": "م.م. ريام محمد عبد الله محمد · University of Tikrit · مجلة اشور للعلوم القانونية و السياسية تصدر عن الجمعية العراقية للعلوم القانونية · 2026-12-01",
+      "resume": "يمثل التحول الطاقوي أحد أبرز التحولات الاستراتيجية التي يشهدها النظام الدولي المعاصر، إذ لم يعد مقتصرًا على كونه استجابة للتحديات البيئية المرتبطة بالتغير المناخي، بل أصبح عاملًا مؤثرًا في توزيع القوة وإعادة تشكيل أنماط العلاقات الاقتصادية والجيوسياسية بين الدول. وفي هذا السياق، برز الاتحاد الأوروبي بوصفه أحد الفاعلين الأكثر تقدمًا في تبني سياسات الانتقال نحو اقتصاد منخفض الكربون، من خلال تطوير منظومة متكاملة تقوم على التوسع في استخدام الطاقة المتجددة، وتحقيق الحياد المناخي، وتعزيز كفاءة الطاقة، ودعم الابتكار في التقنيات الخضراء. وقد اكتسب التحول الطاقوي الأوروبي أهمية متزايدة في ظل التحولات الجيوسياسية المتسارعة، ولاسيما تداعيات الحرب الروسية–الأوكرانية التي كشفت هشاشة الاعتماد الأوروبي على مصادر الطاقة الخارجية، ودَفعت الاتحاد إلى إعادة صياغة استراتيجياته بهدف تعزيز أمن الطاقة وتقليل التبعية للموردين التقليديين.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.64184/ajlps.v3.i4.y2026.p704-725.464"
+        ]
+      ]
+    },
+    {
+      "domaine": "Histoire et géopolitique",
+      "titre": "Геостратегические пасьянсы в условиях мирсистемной диатетики «глобализация – глокализация»",
+      "auteurs": "В.В Ильин, П.Н. Родин · Bauman Moscow State Technical University, Federal State University of Education · Вестник Тверского государственного университета. Серия: Философия · 2026-11-09",
+      "resume": "Глобальная ситуация переживаемого сегодня выступает типом некогерентной реальности, единящей несовместимые мегатренды. Продуктивные процессы интеграции, кооперации, унитаризации ассистируются контрпродуктивными процессами сепаратизации, автономизации, изоляции, разрушающими перспективы мирового партнерства. Объективная конфигурация «союзничество - соперничество» оправдывает развертывание рефлективной оксюморонной модели «глокализация», репрезентирующей антагонистические интенции планетарных взаимодействий на «глобализацию» и «автаркизацию». В оперативной плоскости наше время - заявление диатетических устремлений: «The West» (в широком истолковании) - на усугубление неоимпериализма; «The Rest» - на освобождение от неоимпериалистической зависимости.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.26456/vtphilos/2026.3.007"
+        ]
       ]
     },
     {
       "domaine": "Finance",
-      "titre": "Rapport économique annuel 2026 de la BRI : dette publique, banques centrales et stablecoins",
-      "resume": "Le rapport de la banque des banques centrales décrit la tension entre pressions budgétaires et action monétaire. Il évoque aussi les effets possibles d'une adoption large des stablecoins sur le crédit, la stabilité financière et la transmission de la politique monétaire. Il cite enfin le risque que les marchés se retournent si l'IA ne tient pas ses promesses.",
+      "titre": "The Labor Demand and Labor Supply Channels of Monetary Policy",
+      "auteurs": "Sebastian Graves, Christopher Huckfeldt, Eric T. Swanson · University of Cambridge, Federal Reserve Board of Governors · The Review of Economic Studies · 2026-11-25",
+      "resume": "Monetary policy is typically understood to affect employment through labour demand, with the role of labour supply receiving less consideration. We estimate the response of labour market flows to high-frequency changes in interest rates around FOMC announcements and Fed Chair speeches, and find that a contractionary monetary policy shock leads to a significant increase in labour supply: workers reduce the rate at which they quit jobs to nonemployment, and non-employed individuals increase their job-seeking behaviour. These effects are quantitatively important: holding supply-driven labour market flows constant, the decline in employment from a contractionary monetary policy shock would be twice as large. To interpret our findings, we estimate a heterogeneous agent model with frictional labour markets and an active extensive margin of labour supply.",
+      "langue": "en",
       "liens": [
-        ["Rapport annuel 2026 de la BRI (PDF)", "https://www.bis.org/publ/arpdf/ar2026e.pdf"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1093/restud/rdag132"
+        ]
       ]
     },
     {
       "domaine": "Finance",
-      "titre": "Stablecoins 101 : comment les règles diffèrent selon les pays",
-      "resume": "Le BIS Paper 179 (21 déc. 2026), de Gianluca Benigno et Boris Hofmann, propose une analyse sectorielle des stablecoins selon les régimes de régulation (56 pages). En parallèle, le FMI résume ainsi sa prévision d'octobre 2026 : la croissance a tenu jusqu'ici, mais l'inflation remonte et les marges de manœuvre se réduisent.",
+      "titre": "Monetary Policy and the Wealth Distribution",
+      "auteurs": "Alessandro Franconi, Giacomo Rella · Roma Tre University, The Graduate Center, CUNY · Journal of money, credit and banking · 2026-12-16",
+      "resume": "Using the Distributional Financial Accounts of the United States, we study the effects of monetary policy on the wealth distribution. The direction and persistence of these effects depend on the policy instrument. Interest rate cuts initially reduce wealth inequality but increase it in the medium run. Asset purchases, instead, increase wealth inequality but only temporarily. Housing is the main channel through which monetary policy affects wealth at the bottom while corporate equities explain wealth growth at the top. Using household‐level data from the Panel Study of Income Dynamics, we document a wealth reversal at the bottom of the distribution: lower interest rates raise housing wealth in the short run but lead to higher mortgage debt and lower net wealth over time, contributing to the medium‐term rise in inequality.",
+      "langue": "en",
       "liens": [
-        ["BIS Paper 179, Stablecoin 101", "https://www.bis.org/publications/paper-179-stablecoin-101-a-sectoral-analysis-across-regulatory-regimes"],
-        ["FMI, base de données des Perspectives de l'économie mondiale", "https://data.imf.org/Datasets/WEO"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1111/jmcb.70117"
+        ]
+      ]
+    },
+    {
+      "domaine": "Finance",
+      "titre": "Subjective expectations in asset pricing and household finance: evidence from inflation, trading, and wealth effects",
+      "auteurs": "Michael Weber · National Bureau of Economic Research, Purdue University West Lafayette · Journal of Business Economics · 2026-11-24",
+      "resume": "Expectations are central objects in asset pricing and household finance. Asset prices depend on beliefs about future cash flows and discount rates, while portfolios, debt choices, and spending depend on subjective beliefs about returns, inflation, income, and interest rates. Yet finance and macroeconomics long studied these decisions without observing the beliefs of the agents making them. This article summarizes an agenda that puts subjective expectations at the center of empirical finance. I first discuss why survey-based expectations are informative economic objects and how inflation expectations are formed. I then show why expectations are especially relevant during inflationary periods, when investors must assess real payoffs, nominal contracts, monetary policy, and valuation effects.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1007/s11573-026-01297-4"
+        ]
+      ]
+    },
+    {
+      "domaine": "Finance",
+      "titre": "Fintech, Financial Performance, and Financial Stability: A Hybrid Literature Review",
+      "auteurs": "Zahid Abbas, Laiba Rehman, Muhammad Adnan Afzal · Air University, Bahauddin Zakariya University · Journal of Global Social Transformation · 2026-11-15",
+      "resume": "The relationship between financial technology (FinTech), financial performance, and financial stability has become an increasingly important issue in banking and financial services. This review examines how digital banking, payment technologies, platform finance, artificial intelligence, big data, blockchain, and open banking influence profitability, operating efficiency, risk-taking, and resilience. Rather than assuming that technological adoption produces uniformly positive outcomes, the review focuses on the conditions under which FinTech creates financial value and the circumstances in which it introduces new vulnerabilities. The paper follows a hybrid review structure that combines a systematic search protocol with bibliographic mapping logic and qualitative content analysis.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.71317/jgst.2.11.2026.1044"
+        ]
+      ]
+    },
+    {
+      "domaine": "Finance",
+      "titre": "THE U.S. FEDERAL RESERVE SYSTEM: TRANSFORMATION OF MONETARY POLICY AND ITS ROLE IN FINANCIAL STABILITY",
+      "auteurs": "Ivan Milojević, Slavko Vukša · MANAGEMENT HORIZONS · 2026-12-17",
+      "resume": "Over the last two decades, the Federal Reserve System (Fed) has undergone a substantial transformation from a central bank whose operating framework relied primarily on the short-term policy rate into an institution combining interest-rate policy, balance-sheet management, forward guidance, liquidity facilities and market-stabilisation tools. In this paper, we systematise the evolution of the Fed’s institutional and operational role and assess the relationship between monetary policy and financial stability after the global financial crisis, with particular attention to the pandemic intervention and the subsequent tightening cycle. We base our methodological approach on comparative institutional analysis and a structured synthesis of recent peer-reviewed literature indexed in Web of Science and Scopus.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.59864/hm060204im"
+        ]
       ]
     },
     {
       "domaine": "Médecine",
-      "titre": "Épaule gelée : quels traitements marchent vraiment ?",
-      "resume": "Méta-analyse en réseau de 189 essais (12 988 patients, 59 traitements), par une équipe de l'hôpital Xiangya (Changsha). Les ondes de choc réduisent probablement la douleur à court terme (environ 2 points sur 10 par rapport aux soins habituels). La manipulation sous anesthésie améliore probablement la flexion. Mais 71 % des essais présentent un risque de biais élevé, donc la prudence s'impose.",
+      "titre": "Rethinking trial design to evaluate digital interventions for multimorbidity",
+      "auteurs": "Laura J Gray, Rod S Taylor, Samina Begum et coll. · University of Leicester, NIHR Leicester Biomedical Research Centre · BMJ · 2026-12-03",
+      "resume": "Traditional randomised controlled trials to assess effectiveness are poorly suited to dynamic, adaptive, and rapidly evolving digital interventions and the heterogeneity of people with multimorbidity, write Laura J Gray and colleagues, proposing alternative study designs",
+      "langue": "en",
       "liens": [
-        ["BMJ 2026, article complet (accès libre)", "https://www.bmj.com/content/395/bmj-2026-101057"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1136/bmj-2026-101405"
+        ]
       ]
     },
     {
       "domaine": "Médecine",
-      "titre": "Tension intensive, diabète et cerveau : l'essai BPROAD",
-      "resume": "Dans l'essai chinois BPROAD (12 821 diabétiques de type 2 au départ), viser 120 mmHg plutôt que 140 n'a pas réduit significativement la démence ou les troubles cognitifs légers après 3,8 ans (rapport de risque 0,96). Les lésions de la substance blanche ont en revanche augmenté moins vite avec le traitement intensif.",
+      "titre": "Efficacy of scalable airline-led contrail avoidance",
+      "auteurs": "Tharun Sankar, Thomas R Dean, Tristan H. Abbott et coll. · Google (United States), American Airlines (United States) · Journal of Environmentally Compatible Air Transport System · 2026-11-19",
+      "resume": "Contrails account for a large portion of aviation's contribution to anthropogenic climate change. Navigational contrail avoidance is a promising solution to mitigate the warming caused by contrails. Prior trials testing navigational contrail avoidance have relied on bespoke integrations of contrail forecasts into airline operations. Here, we use a randomized controlled trial to test the feasibility of dispatcher-led contrail avoidance integrated into standard flight planning operations using a workflow that scales to an airline's entire network. We validated the efficacy of this intervention using satellite imagery and an automated flight-contrail attribution algorithm. Using this system, we observed an 11.6 % reduction in contrail formation rate for the 1232 flights marked as eligible for contrail avoidance (intent-to-treat) relative to the flights in the control group (p =0.011).",
+      "langue": "en",
       "liens": [
-        ["BMJ 2026, essai BPROAD", "https://www.bmj.com/content/395/bmj-2026-101209"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.5194/jecats-1-6-2026"
+        ]
+      ]
+    },
+    {
+      "domaine": "Médecine",
+      "titre": "Patient-reported outcomes results from randomized controlled trials of hematologic malignancies: the impact of trial blinding",
+      "auteurs": "Fabio Efficace, David Cella, Massimo Di Maïo et coll. · Fondazione Gimema Onlus, Northwestern University · JNCI: Journal of the National Cancer Institute · 2026-11-23",
+      "resume": "BACKGROUND: Patient-reported outcomes (PROs) are increasingly used in randomized controlled trials (RCTs) of hematologic malignancies. However, whether open-label design influences the direction of PRO findings remains uncertain. We assessed whether PRO results from open-label trials are more likely to favor the experimental arm than those from blinded trials. METHODS: We conducted a systematic review of RCTs in hematologic malignancies published between January 2015 and March 2025 that included PRO endpoints. Trials were classified as open-label or blinded according to patients' awareness of treatment allocation. PRO results were categorized as favoring the experimental arm, favoring the control arm, or showing no difference.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1093/jnci/djag467"
+        ]
+      ]
+    },
+    {
+      "domaine": "Médecine",
+      "titre": "Assessing the Ability of Randomized Controlled Trials to Inform Clinical Practice in Surgery",
+      "auteurs": "Joana Rodrigues Ribeiro, Milo Alan Puhan, Juliette Preisig et coll. · University of Fribourg, University of Zurich · Annals of Surgery Open · 2026-11-13",
+      "resume": "Background: Randomized controlled trials (RCTs) often fail to convey relevant and actionable results. We hypothesized that these shortcomings reflect deficiencies in trial conception and planning. We aimed to develop an appraisal tool to examine the extent to which RCTs incorporate core elements required to meaningfully inform clinical practice and assess a set of contemporary surgical trials. Methods: This cross-sectional study involved the development and use of an original appraisal tool assessing the ability of RCTs to inform clinical practice. The tool was pilot-tested extensively and subsequently applied to an unselected sample of consecutively published surgical RCTs from 2024. Data were extracted from published articles and corresponding pretrial documentation.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1097/as9.0000000000000721"
+        ]
+      ]
+    },
+    {
+      "domaine": "Médecine",
+      "titre": "Target trial emulation of randomised controlled trials: lessons from benchmarking and risk of bias assessment",
+      "auteurs": "Elisa Giallongo, Orlagh U. Carroll, Padmanabhan Ramnarayan et coll. · Intensive Care National Audit & Research Centre, London School of Hygiene & Tropical Medicine · BMC Medical Research Methodology · 2026-11-13",
+      "resume": "Background Target trial emulations (TTE) offer a framework for assessing comparative effectiveness to complement randomised controlled trials (RCT). However, little attention has been given to challenges that arise in emulating a published RCT from routine data. Methods We aimed to evaluate the validity of a TTE by benchmarking it against the published RCT and assessing potential biases arising from limitations in the emulation. We followed methodological guidance in emulating the FIRST-ABC step-up RCT from PICANet data. This TTE compared two modes of non-invasive respiratory support in children admitted to paediatric intensive care according to the primary outcome, the time to liberation from respiratory support. The complete-case analysis included 5,405 children. To reduce the risk of confounding we applied doubly robust methods.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1186/s12874-026-03091-w"
+        ]
+      ]
+    },
+    {
+      "domaine": "Médecine",
+      "titre": "Evaluating the Role of Intraoperative Intravenous Dexamethasone in Minimizing Postoperative Pain and Bleeding in Pediatric Tonsillectomy: A Randomized Controlled Trial.",
+      "auteurs": "V.M. Sweatha, Arunkumar M · Saveetha University, Vels University · International Journal of Drug Delivery Technology · 2026-12-14",
+      "resume": "Background: Pediatric tonsillectomy is associated with significant postoperative pain and bleeding that can complicate recovery. Intraoperative intravenous dexamethasone has been proposed to reduce these complications; however, its efficacy and safety require further validation. Objective: To assess the efficacy of intraoperative intravenous dexamethasone for reducing postoperative pain, bleeding, and analgesic consumption in children undergoing tonsillectomy. Methods: This prospective, single-center, double-blind, randomized controlled trial enrolled 100 children (aged 3–12 years) who underwent elective tonsillectomy at the Saveetha Medical College and Hospital, Chennai, India. Participants were randomized (1:1) to receive either dexamethasone (0.5 mg/kg, maximum 8 mg) or placebo (normal saline) during anesthesia induction.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.25258/ijddt.16.82s.196"
+        ]
       ]
     },
     {
       "domaine": "Bien-être",
-      "titre": "Le sport comme traitement de la dépression : ce que montre la méta-analyse du BMJ",
-      "resume": "Cette méta-analyse en réseau d'essais randomisés conclut que l'exercice est un traitement efficace de la dépression. La marche ou la course, le yoga et la musculation font mieux que les autres formes, surtout à intensité élevée. L'effet est modéré, seul ou associé à d'autres traitements comme la thérapie cognitivo-comportementale.",
+      "titre": "The NeuroDesign/NeuroArchitecture Index (NDIX): development of a method to evaluate the impact of the built environment on health, cognitive performance, and wellbeing",
+      "auteurs": "Isabelle A. K. Sjövall, Anjan Kumar Chatterjee, Simone Kühn et coll. · University College London, University of Pennsylvania · Cities & Health · 2026-11-17",
+      "resume": "The built environment shapes physical and mental health. Evidence across neuroscience, psychology, physiology, and public health shows that spatial properties of our environment can modulate stress physiology, affect, attention, memory, and social cognition. Yet, no standardised instrument translates these multisensory dynamics into measures that quantify environmental qualities, enabling linking them to context-specific outcomes. Certification schemes (e.g. WELL, LEED, BREEAM) have advanced practice, but do not directly measure how specific spatial or contextual features impact psychology or physiology. Here, we introduce the NeuroDesign/NeuroArchitecture Index (NDIX), a theoretically grounded framework for evaluating dimensions of human experience of the built environment that may be relevant to mental health, cognitive performance, and wellbeing.",
+      "langue": "en",
       "liens": [
-        ["BMJ 2024, article complet (accès libre)", "https://www.bmj.com/content/384/bmj-2023-075847"],
-        ["Méta-analyse chez les enfants et ados, JAACAP 2026", "https://www.sciencedirect.com/science/article/pii/S0890856725002084"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1080/23748834.2026.2758015"
+        ]
       ]
     },
     {
       "domaine": "Bien-être",
-      "titre": "Étudiants et seniors : quel sport pour quel mal-être ?",
-      "resume": "Une méta-analyse en réseau de 25 essais (2 127 étudiants) compare plusieurs types d'exercice sur la dépression, l'anxiété et le stress. Une autre, sur 17 essais (1 113 seniors avec troubles cognitifs), observe une baisse des symptômes dépressifs avec l'exercice. Elle étudie aussi la durée des séances et leur fréquence par semaine.",
+      "titre": "Delivering mindfulness and cognitive behavioral tools through a digital mental health intervention: insights from middle-aged and older adults with depressive symptoms",
+      "auteurs": "Chalise Carlson, Ana Jessica Alfaro, Sarra Nazem et coll. · VA Palo Alto Health Care System, Stanford Medicine · Frontiers in Psychiatry · 2026-12-17",
+      "resume": "Objectives Digital mental health interventions (DMHI) may reduce distressing mental health symptoms and foster well-being, yet little is known about how middle-aged and older adults experience these interventions. This qualitative study explored how adults aged 40 to 81 with depressive symptoms described changes in well-being, daily activities, and functioning following participation in a DMHI, and what challenges were encountered when using the app. Methods Seventy participants enrolled in a non-randomized pre-post study (Study 1 or Study 2) using a multicomponent DMHI (the Meru Health Program [MHP]) delivering mindfulness and cognitive behavioral tools. Sixty-four (91%) participants (M age = 58.66 years; SD = 11.52) completed a post-study semi-structured interview assessing the benefits of the DMHI and barriers to use.",
+      "langue": "en",
       "liens": [
-        ["Étudiants, méta-analyse en réseau (accès libre)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13259812/"],
-        ["Seniors, Frontiers in Psychology (accès libre)", "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1998990/full"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.3389/fpsyt.2026.1972930"
+        ]
+      ]
+    },
+    {
+      "domaine": "Bien-être",
+      "titre": "Climate Change Impacts on Nutrition and Mental Health among Vulnerable Populations in Kenya’s Drylands: A Mixed-Methods Study Protocol",
+      "auteurs": "Alice Karanja, Stepha McMullin, Esther L. Anono et coll. · African Population and Health Research Center, World Agroforestry Centre · Wellcome Open Research · 2026-12-18",
+      "resume": "Background Climate change increasingly threatens food security, nutrition, and mental health in Eastern Africa’s drylands, where livelihoods are highly sensitive to environmental shocks. Evidence linking climate exposures and ecological conditions to nutrition and mental health outcomes remains fragmented, rarely uses standardized measures, and seldom includes community voices. It is particularly scarce for women of reproductive age and young children in Kenya’s arid and semi-arid lands. Methods This protocol describes Work Package 2 of the Visibilize4ClimateAction in Eastern African Drylands Project, a transdisciplinary study of climate, nutrition and mental health interlinkages in Turkana (arid), Samburu (semi-arid) and Laikipia (dry subhumid) counties, Kenya. The study uses a cross-sectional convergent mixed-methods design.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.12688/wellcomeopenres.28161.1"
+        ]
+      ]
+    },
+    {
+      "domaine": "Bien-être",
+      "titre": "Nutrition as a cross-cutting pillar of lifestyle medicine for frailty prevention and healthy aging in older adults",
+      "auteurs": "Shaida Dusenge Kamali, Wren M. Burton, Kerry Lee Ivey et coll. · University of Oklahoma, Brigham and Women's Hospital · The journal of nutrition health & aging · 2026-11-10",
+      "resume": "Frailty is a dynamic, multidimensional state of diminished physiologic reserve that increases vulnerability to stressors and predicts disability, hospitalization, and mortality in older adults. Nutrition is one of the six pillars of lifestyle medicine (alongside physical activity, restorative sleep, stress management, positive social connection, and avoidance of risky substances), an evidence-based framework for promoting health and preventing disease. In older adults, optimal energy, protein, and micronutrient intake supports muscle mass, functional capacity, and metabolic and cognitive resilience, whereas poor diet quality and undernutrition worsen sleep, stress physiology, and frailty trajectories. This mini-review synthesizes how nutrition interacts with each pillar of lifestyle medicine in older adults and considers implications for clinical practice and research.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1016/j.jnha.2026.101032"
+        ]
+      ]
+    },
+    {
+      "domaine": "Bien-être",
+      "titre": "Flourishing and health in Kenya. Philosophical perspectives and empirical insights",
+      "auteurs": "Maike Ritzer, Steffen Flessa · Universität Greifswald · Frontiers in Social Psychology · 2026-12-15",
+      "resume": "Numerous studies have demonstrated positive associations between broader dimensions of wellbeing and health. However, evidence from Kenya on this association is scarce and mostly focused on broad evaluative measures of wellbeing, such as life satisfaction. This study draws on conceptualizations of wellbeing from Sub-Saharan African philosophical literature as motivation for examining various specific indicators of wellbeing in the Global Flourishing Study and analyzing their association with subsequent health in Kenya as a case study, using a longitudinal panel design. Data were drawn from waves 1 (2023; n = 11389 individuals) and 2 (2024; n = 7698 individuals) of the Global Flourishing Study. The data are representative of the general population in Kenya.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.3389/frsps.2026.1919231"
+        ]
       ]
     },
     {
       "domaine": "IA et monde du travail",
-      "titre": "AI Index 2026 de Stanford : le grand état des lieux annuel",
-      "resume": "Le rapport de l'Institut HAI de Stanford rassemble chaque année les données sur la recherche, l'économie et l'usage de l'IA. Il s'appuie notamment sur OpenAlex pour repérer les publications d'IA les plus citées. C'est une source de référence pour suivre le sujet.",
+      "titre": "Impact Of Artificial Intelligence on Employment Opportunities",
+      "auteurs": "Siddhi Handore, Sakshi Shirole, Radhika Shelar et coll. · International Journal of Innovative Research in Technology · 2026-12-05",
+      "resume": "Artificial intelligence (AI) is changing how organisations hire people, divide up tasks and design jobs. Public debate, however, often treats the possibility that AI could affect a job as proof that the job will be lost. This paper brings together secondary evidence from the International Monetary Fund, the International Labour Organization, the World Economic Forum, the OECD, the Stanford Digital Economy Lab and the Government of India to ask what AI is actually doing to employment opportunities. Estimates suggest that between a quarter and two fifths of global employment is exposed to AI, but the record of what has really happened is more modest.",
+      "langue": "en",
       "liens": [
-        ["AI Index Report 2026 (PDF)", "https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.64643/ijirt211727"
+        ]
       ]
     },
     {
       "domaine": "IA et monde du travail",
-      "titre": "Perspectives de l'économie mondiale, juillet 2026 : entre guerre et technologie",
-      "resume": "La mise à jour de juillet 2026 du FMI s'intitule « Global Economy in Crosscurrents of War and Technology ». Elle replace l'IA dans le cadre plus large de la croissance mondiale, avec une vue d'ensemble que ne donnent pas les études sur l'emploi seules.",
+      "titre": "KEYNES’ GRANDCHILDREN IN THE AGE OF ARTIFICIAL INTELLIGENCE: RETHINKING EMPLOYMENT IN THE KNOWLEDGE ECONOMY",
+      "auteurs": "Alkis Gounaris, Konstantinos Gravas · National and Kapodistrian University of Athens, Athens University of Economics and Business · ARHE · 2026-12-08",
+      "resume": "The rapid advance of Artificial Intelligence does not merely alter labour markets by displacing, augmenting, or redistributing tasks, but also transforms the very structure of knowledge within the knowledge economy. Therefore, the problem cannot be adequately examined through the lens of political economy alone, nor through epistemology alone. The former is required to analyse the transformation of employment, productivity, and the distribution of benefits, while the latter is needed to analyse the transformation of knowledge and the changing allocation of epistemic roles between humans and machines.",
+      "langue": "en",
       "liens": [
-        ["FMI, WEO juillet 2026", "https://www.elibrary.imf.org/display/book/9798229047999/9798229047999.xml"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.19090/arhe.2026.46.251-301"
+        ]
+      ]
+    },
+    {
+      "domaine": "IA et monde du travail",
+      "titre": "THE IMPACT OF ARTIFICIAL INTELLIGENCE ON EMPLOYMENT, WORKFORCE MANAGEMENT AND ORGANISATIONAL PERFORMANCE: A STRUCTURED LITERATURE REVIEW",
+      "auteurs": "Sandra Vuković · Singidunum University · Business Excellence and Management · 2026-12-06",
+      "resume": "Artificial Intelligence (AI) is reshaping employment, workforce management, and organisational performance, creating new opportunities and challenges for organisations. Despite growing research in these areas, existing literature reviews provide limited integration of labour-market dynamics, workforce adaptation, and organisational outcomes. Study addresses this gap by examining the interconnected effects of AI through a structured literature review of research published between 2015 and 2026. Using Google Scholar as the primary search platform, more than 50 publications were considered, with 20 core studies selected for qualitative synthesis based on their relevance and methodological contribution. The analysis identifies five key dimensions of AI-driven transformation and develops an integrative conceptual framework.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.24818/beman/2026.s.i.6-21"
+        ]
+      ]
+    },
+    {
+      "domaine": "IA et monde du travail",
+      "titre": "Digital Transformation and Employment Research: A Bibliometric Analysis of Knowledge Structure and Thematic Evolution, 2015–2025",
+      "auteurs": "Hongyu Chen, Wenfang Wang, Nor Asmat Ismail · Universiti Sains Malaysia · Revista Cultura Científica · 2026-12-02",
+      "resume": "Research on digital transformation and employment has expanded rapidly, yet studies of automation, platform work, remote work, digital skills, and artificial intelligence remain differentiated in their units of analysis, outcome measures, and evidence types. Existing reviews have addressed these topics from different perspectives, but the structure of knowledge production, the shared intellectual base, and thematic evolution have not always been examined together within a single analytical framework. This study analyzes 2,384 English-language records classified as articles or reviews and retrieved from the Web of Science Core Collection for the 2015–2025 analytical window, combining VOSviewer 1.6.20 and CiteSpace 6.4.R1 for collaboration-network, document co-citation, keyword co-occurrence, clustering, and temporal analyses. The results show an interdisciplinary source structure.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.70517/revcc2624242"
+        ]
+      ]
+    },
+    {
+      "domaine": "IA et monde du travail",
+      "titre": "Artificial Intelligence and the Future of Employment in India: Policy, Prospects and Challenges",
+      "auteurs": "Mukunda Boruah · North Lakhimpur University · International Journal of Research Publication and Reviews · 2026-11-29",
+      "resume": "Artificial Intelligence (AI) presents India with a difficult economic choice; that is how to improve productivity without weakening the capacity of growth to generate employment. This paper examines the prospective effects of AI on Indian labour markets, drawing on research on occupational tasks, technological change, firm-level labour demand and digital productivity. It adopts a descriptive and analytical approach based on published literature and policy documents. The synthesis identifies three interrelated mechanisms. These are displacement of existing tasks, augmentation of workers’ capabilities and the creation of new activities. Their relative importance differs across sectors and groups of workers.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.55248/gengpi.07.1126.39032"
+        ]
       ]
     },
     {
       "domaine": "Sport",
-      "titre": "Tendinopathie d'Achille : les injections à haut volume ne marchent pas mieux qu'un placebo",
-      "resume": "Essai randomisé de l'Université Monash (Australie) sur 192 personnes, publié dans le BMJ le 28 oct. 2026. À 12 mois, les injections à haut volume, avec ou sans corticoïde, n'ont pas amélioré la douleur ni la fonction par rapport à un faux traitement. Avec corticoïde, un bénéfice à court terme est apparu, mais les résultats à plus long terme étaient moins bons.",
+      "titre": "Genetic and Epigenetic Determinants of Physical Activity and Sedentary Behaviors: A Systematic Review",
+      "auteurs": "Layan Mendis, Lianne de Vries, Floris Huider et coll. · Amsterdam Public Health, Amsterdam UMC · Medicine & Science in Sports & Exercise · 2026-11-19",
+      "resume": "INTRODUCTION/PURPOSE: A better understanding of the determinants of physical activity (PA) and sedentary behavior (SB) is needed to counter increasing inactivity. Twin and family studies indicate that these behaviors are shaped by biological factors, including genetic and epigenetic mechanisms. The number of genome-wide association studies (GWAS) and epigenome-wide association studies (EWAS) on PA and SB that try to elucidate these mechanisms has been increasing, motivating a review on whether their findings point to overlapping or distinct biological mechanisms. METHODS: In this preregistered systematic review, we synthesize GWAS and EWAS findings on PA and SB and identify replicated loci across studies. RESULTS: We included nine GWAS reporting 414 unique lead SNPs and seven EWAS reporting 437 significant CpG sites associated with PA and/or SB.",
+      "langue": "en",
       "liens": [
-        ["BMJ 2026, essai Inject (accès libre)", "https://www.bmj.com/content/395/bmj-2026-100807"]
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1249/mss.0000000000004201"
+        ]
+      ]
+    },
+    {
+      "domaine": "Sport",
+      "titre": "Associations of Physical Activity With Aortic Structure and Hemodynamics in the UK Biobank",
+      "auteurs": "Jimmy Zheng, Bradley J. Petek, Bruna Gomes et coll. · Stanford Medicine, Stanford University · JACC: Advances · 2026-11-25",
+      "resume": "BACKGROUND: Intense physical training is associated with cardiac remodeling, but the relationship between habitual exercise and aortic phenotypes in the general population remains poorly characterized. OBJECTIVES: This study evaluated associations between physical activity and aortic size and function in a large population-based cohort. METHODS: We analyzed 13,289 UK Biobank participants without hypertension who underwent cardiovascular magnetic resonance and wrist accelerometry. Ascending and descending aortic area, diameter, and distensibility were modeled against device-measured moderate-to-vigorous physical activity (MVPA), mean acceleration, and self-reported MVPA. Sex-stratified generalized linear models were adjusted for demographics, comorbidities, medications, laboratory values, vitals, and accelerometer wear.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1016/j.jacadv.2026.103557"
+        ]
+      ]
+    },
+    {
+      "domaine": "Sport",
+      "titre": "Exercise in Children and Adolescents with Diabetes",
+      "auteurs": "Dessi P. Zaharieva, Peter Adolfsson, Garrett I. Ash et coll. · Stanford Diabetes Research Center, Stanford University · Hormone Research in Paediatrics · 2026-11-30",
+      "resume": "The International Society for Pediatric and Adolescent Diabetes (ISPAD) Clinical Practice Consensus Guidelines provide comprehensive recommendations for the care of children, adolescents, and young adults living with diabetes worldwide. This chapter updates the 2022 ISPAD exercise guidelines, providing practical, evidence-based recommendations for children and adolescents living with type 1 diabetes (T1D) and type 2 diabetes (T2D). New or substantially updated areas include a balanced 24-hour lifestyle approach integrating physical activity, sedentary behavior, and sleep; individualized exercise management informed by exercise physiology and glucose responses; and strategies for continuous glucose monitoring and automated insulin delivery systems during planned and unplanned activity.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.1159/hrp/adaag075"
+        ]
+      ]
+    },
+    {
+      "domaine": "Sport",
+      "titre": "Physical activity plays a direct role in the regulation of vitamin D metabolism and status",
+      "auteurs": "Dylan Thompson, Oliver J. Perkin, Sophie Ella Davies et coll. · University of Bath, Cardiff Metropolitan University · Frontiers in Endocrinology · 2026-11-23",
+      "resume": "To date, efforts to address vitamin D insufficiency have focused primarily on increasing dietary vitamin D intake, particularly using supplements. In this perspectives article, we review recent evidence demonstrating that physical activity exerts direct positive effects on vitamin D metabolism, and we propose that interventions designed to increase physical activity may be a complementary strategy to improve individual and population vitamin D status. Recent evidence from carefully conducted randomised controlled trials indicates that physical activity has causal effects on vitamin D metabolism in humans. A single bout of exercise causes an acute increase in the concentration of circulating 25(OH)D and 1,25(OH)2D3 in the hours after each bout.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.3389/fendo.2026.2023205"
+        ]
+      ]
+    },
+    {
+      "domaine": "Sport",
+      "titre": "THE ROLE OF PHYSICAL ACTIVITY AND SOCIAL INTEGRATION IN THE SPORTS TRAINING OF STUDENTS",
+      "auteurs": "Михайло Олійник, Олександр Іванович Тимочко, I. S. Gridasov · Bogdan Khmelnitsky Melitopol State Pedagogical University, Uzhhorod National University · Academic Notes Series Pedagogical Science · 2026-11-17",
+      "resume": "Physical activity is considered one of the most significant natural foundations for a healthy lifestyle. Establishing an effective system of physical education and health-promoting activities will contribute to improving students’ health. Such a system facilitates sports training, physical activity, social integration, and physical rehabilitation, while also compensating for any deficit in the daily movement required for a student’s normal physical development. An essential component of the modern physical education system for students is adaptive physical education, which aims to ensure equal access to physical activity for individuals with functional limitations or various health impairments.",
+      "langue": "en",
+      "liens": [
+        [
+          "Lire l'article (accès libre)",
+          "https://doi.org/10.36550/2415-7988-2026-1-225-480-484"
+        ]
       ]
     }
   ]
