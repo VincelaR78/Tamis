@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-22",
+  "articles": [
+    {
+      "domaine": "Vieillissement",
+      "titre": "Prédire Alzheimer avec des protéines du sang, à grande échelle",
+      "auteurs": "Tasaki, de Paiva Lopes, Bennett et coll. · Nature Aging (accès libre) · 15 déc. 2026",
+      "resume": "À partir de cohortes très bien caractérisées, l'équipe prédit une centaine de caractéristiques cliniques et cérébrales à partir des protéines du plasma, chez près de 19 000 personnes. Cela améliore la précision et la lisibilité des tests sanguins de la maladie d'Alzheimer.",
+      "lien": "https://www.nature.com/nataging/articles?year=2026"
+    },
+    {
+      "domaine": "Histoire et géopolitique",
+      "titre": "Santé, guerres et déplacements forcés : le rapport d'une commission du Lancet",
+      "auteurs": "Commission CHH–Lancet, Johns Hopkins Center for Humanitarian Health · mai 2026",
+      "resume": "Le rapport « Health in a World of Crises and Impunity » (Genève, 20 mai 2026) part d'un constat : 239 millions de personnes ont besoin d'aide humanitaire. Il décrit la convergence des conflits armés, des déplacements, des chocs climatiques et des attaques contre les soins, et appelle à transformer le système humanitaire mondial.",
+      "lien": "https://healthconflictcommission.org/the-report/"
+    },
+    {
+      "domaine": "Finance",
+      "titre": "Inflation : ce que pensent vraiment les ménages dans 32 pays",
+      "auteurs": "D'Acunto, De Fiore, Sandri, Weber · Banque des règlements internationaux (BRI) · 15 déc. 2026",
+      "resume": "Enquête auprès d'environ 32 000 personnes. Les perceptions de l'inflation varient beaucoup : plus basses chez les plus âgés, les hommes et les personnes les plus à l'aise avec l'économie, plus hautes chez les chômeurs. En revanche, la façon dont la perception devient une attente est très proche partout. Plus l'écart est grand entre le rôle souhaité de la banque centrale et celui qu'on lui prête, plus la confiance baisse.",
+      "lien": "https://www.bis.org/publications/working-paper-1407-inflation-households-and-central-banks-around-world"
+    },
+    {
+      "domaine": "Médecine",
+      "titre": "Tension très basse chez le diabétique : protège-t-elle le cerveau ?",
+      "auteurs": "Wang et coll., Ruijin Hospital (Université Jiao-tong de Shanghai) · BMJ (accès libre) · nov. 2026",
+      "resume": "Essai randomisé : viser une tension systolique sous 120 mmHg plutôt que sous 140 chez des diabétiques de type 2. Après environ 4 ans, pas de différence nette sur la démence ou les troubles cognitifs légers. En revanche, les lésions de la substance blanche du cerveau ont moins augmenté avec le traitement intensif.",
+      "lien": "https://www.bmj.com/content/395/bmj-2026-101209"
+    },
+    {
+      "domaine": "Bien-être",
+      "titre": "Le sport soulage-t-il la dépression et l'anxiété des jeunes ?",
+      "auteurs": "Méta-méta-analyse · Journal of the American Academy of Child & Adolescent Psychiatry · 2026",
+      "resume": "Synthèse de 21 revues, 375 essais et plus de 38 000 enfants et adolescents. L'exercice réduit les symptômes de dépression (effet modéré) et d'anxiété (effet un peu plus faible). Les effets viennent d'essais de qualité variable.",
+      "lien": "https://www.sciencedirect.com/science/article/pii/S0890856725002084"
+    },
+    {
+      "domaine": "IA et monde du travail",
+      "titre": "L'IA fait baisser les offres d'emploi, mais le recul se stabilise",
+      "auteurs": "Ando, Kirti, Lin, Szami Ilman · Fonds monétaire international (document de travail 2026/220) · oct. 2026",
+      "resume": "Analyse de plus de 700 millions d'offres d'emploi dans 110 économies. La demande a baissé d'environ 10 % dans les métiers les plus exposés à l'IA, mais ce recul s'est stabilisé malgré les progrès de l'IA. Les entreprises qui recherchent des compétences en IA recrutent plus vite, même dans ces métiers.",
+      "lien": "https://www.elibrary.imf.org/view/journals/001/2026/220/001.2026.issue-220-en.xml"
+    },
+    {
+      "domaine": "Sport",
+      "titre": "Des « mini-séances » de 5 minutes : est-ce utile ?",
+      "auteurs": "Rodríguez, Quintana-Cepedal, Cheval et coll. · Université d'Oviedo, ENS Rennes · British Journal of Sports Medicine · janv. 2026",
+      "resume": "Méta-analyse de 11 essais (414 personnes) sur des séances de 5 minutes ou moins, répétées dans la journée. Elles améliorent la condition cardio-respiratoire des adultes inactifs. Pour la tension, le cholestérol ou la composition corporelle, aucun effet n'est démontré. L'effet sur l'endurance musculaire des seniors est limité.",
+      "lien": "https://pubmed.ncbi.nlm.nih.gov/41057224/"
+    }
+  ]
+}
