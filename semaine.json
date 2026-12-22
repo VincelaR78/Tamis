@@ -1,0 +1,113 @@
+{
+  "semaine": "2026-12-21",
+  "dossiers": [
+    {
+      "domaine": "Vieillissement",
+      "titre": "Mesurer l'âge biologique : les nouvelles horloges du corps",
+      "resume": "Plusieurs travaux récents tentent de lire l'âge biologique dans l'ADN, les protéines et les métabolites. Une analyse de Nature Aging étudie la hiérarchie temporelle du vieillissement épigénétique. Une autre, dans npj Aging, cartographie l'architecture génétique commune des horloges épigénétiques, protéomiques et métabolomiques. Ces outils servent à la recherche. Ils ne sont pas des tests grand public.",
+      "liens": [
+        ["Nature Aging, articles 2026 (accès libre pour plusieurs)", "https://www.nature.com/nataging/articles?year=2026"],
+        ["npj Aging, articles de recherche", "https://www.nature.com/npjamd/research-articles"]
+      ]
+    },
+    {
+      "domaine": "Vieillissement",
+      "titre": "Un médicament contre l'obésité ralentit-il le vieillissement chez la souris ?",
+      "resume": "Dans Nature (accès libre, 2 sept. 2026), un traitement au sémaglutide de 3 mois, débuté tard chez des souris femelles, a amélioré les fonctions physiologiques, atténué des marqueurs du vieillissement et prolongé la durée de vie. C'est un résultat animal : rien ne prouve qu'il se transpose à l'humain.",
+      "liens": [
+        ["Nature, articles sur le vieillissement", "https://www.nature.com/subjects/ageing/nature"]
+      ]
+    },
+    {
+      "domaine": "Histoire et géopolitique",
+      "titre": "La fin du roi dollar ? Un entretien avec l'historien-économiste Barry Eichengreen",
+      "resume": "Le Groupe d'études géopolitiques publie des documents de travail d'économistes et d'historiens. Un entretien de fév. 2026 avec Barry Eichengreen interroge la place du dollar dans le système monétaire. Le même site propose un texte sur la géopolitique de la guerre froide vue par Galula.",
+      "liens": [
+        ["Groupe d'études géopolitiques, documents de travail", "https://geopolitique.eu/en/geg-themes/working-papers/"]
+      ]
+    },
+    {
+      "domaine": "Histoire et géopolitique",
+      "titre": "Quand la géopolitique pèse sur la science : l'exemple des collaborations États-Unis–Chine",
+      "resume": "Deux expériences randomisées, menées auprès de décideurs et de scientifiques américains, montrent que des considérations géopolitiques influencent les évaluations de projets de collaboration internationale. Les auteurs viennent de Northwestern et de l'Université de Californie à San Diego. Il s'agit d'une version de travail, non encore publiée en revue.",
+      "liens": [
+        ["Document de travail WP-26-15 (Northwestern IPR)", "https://www.ipr.northwestern.edu/documents/working-papers/2026/wp-26-15.pdf"]
+      ]
+    },
+    {
+      "domaine": "Finance",
+      "titre": "Rapport économique annuel 2026 de la BRI : dette publique, banques centrales et stablecoins",
+      "resume": "Le rapport de la banque des banques centrales décrit la tension entre pressions budgétaires et action monétaire. Il évoque aussi les effets possibles d'une adoption large des stablecoins sur le crédit, la stabilité financière et la transmission de la politique monétaire. Il cite enfin le risque que les marchés se retournent si l'IA ne tient pas ses promesses.",
+      "liens": [
+        ["Rapport annuel 2026 de la BRI (PDF)", "https://www.bis.org/publ/arpdf/ar2026e.pdf"]
+      ]
+    },
+    {
+      "domaine": "Finance",
+      "titre": "Stablecoins 101 : comment les règles diffèrent selon les pays",
+      "resume": "Le BIS Paper 179 (21 déc. 2026), de Gianluca Benigno et Boris Hofmann, propose une analyse sectorielle des stablecoins selon les régimes de régulation (56 pages). En parallèle, le FMI résume ainsi sa prévision d'octobre 2026 : la croissance a tenu jusqu'ici, mais l'inflation remonte et les marges de manœuvre se réduisent.",
+      "liens": [
+        ["BIS Paper 179, Stablecoin 101", "https://www.bis.org/publications/paper-179-stablecoin-101-a-sectoral-analysis-across-regulatory-regimes"],
+        ["FMI, base de données des Perspectives de l'économie mondiale", "https://data.imf.org/Datasets/WEO"]
+      ]
+    },
+    {
+      "domaine": "Médecine",
+      "titre": "Épaule gelée : quels traitements marchent vraiment ?",
+      "resume": "Méta-analyse en réseau de 189 essais (12 988 patients, 59 traitements), par une équipe de l'hôpital Xiangya (Changsha). Les ondes de choc réduisent probablement la douleur à court terme (environ 2 points sur 10 par rapport aux soins habituels). La manipulation sous anesthésie améliore probablement la flexion. Mais 71 % des essais présentent un risque de biais élevé, donc la prudence s'impose.",
+      "liens": [
+        ["BMJ 2026, article complet (accès libre)", "https://www.bmj.com/content/395/bmj-2026-101057"]
+      ]
+    },
+    {
+      "domaine": "Médecine",
+      "titre": "Tension intensive, diabète et cerveau : l'essai BPROAD",
+      "resume": "Dans l'essai chinois BPROAD (12 821 diabétiques de type 2 au départ), viser 120 mmHg plutôt que 140 n'a pas réduit significativement la démence ou les troubles cognitifs légers après 3,8 ans (rapport de risque 0,96). Les lésions de la substance blanche ont en revanche augmenté moins vite avec le traitement intensif.",
+      "liens": [
+        ["BMJ 2026, essai BPROAD", "https://www.bmj.com/content/395/bmj-2026-101209"]
+      ]
+    },
+    {
+      "domaine": "Bien-être",
+      "titre": "Le sport comme traitement de la dépression : ce que montre la méta-analyse du BMJ",
+      "resume": "Cette méta-analyse en réseau d'essais randomisés conclut que l'exercice est un traitement efficace de la dépression. La marche ou la course, le yoga et la musculation font mieux que les autres formes, surtout à intensité élevée. L'effet est modéré, seul ou associé à d'autres traitements comme la thérapie cognitivo-comportementale.",
+      "liens": [
+        ["BMJ 2024, article complet (accès libre)", "https://www.bmj.com/content/384/bmj-2023-075847"],
+        ["Méta-analyse chez les enfants et ados, JAACAP 2026", "https://www.sciencedirect.com/science/article/pii/S0890856725002084"]
+      ]
+    },
+    {
+      "domaine": "Bien-être",
+      "titre": "Étudiants et seniors : quel sport pour quel mal-être ?",
+      "resume": "Une méta-analyse en réseau de 25 essais (2 127 étudiants) compare plusieurs types d'exercice sur la dépression, l'anxiété et le stress. Une autre, sur 17 essais (1 113 seniors avec troubles cognitifs), observe une baisse des symptômes dépressifs avec l'exercice. Elle étudie aussi la durée des séances et leur fréquence par semaine.",
+      "liens": [
+        ["Étudiants, méta-analyse en réseau (accès libre)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC13259812/"],
+        ["Seniors, Frontiers in Psychology (accès libre)", "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1998990/full"]
+      ]
+    },
+    {
+      "domaine": "IA et monde du travail",
+      "titre": "AI Index 2026 de Stanford : le grand état des lieux annuel",
+      "resume": "Le rapport de l'Institut HAI de Stanford rassemble chaque année les données sur la recherche, l'économie et l'usage de l'IA. Il s'appuie notamment sur OpenAlex pour repérer les publications d'IA les plus citées. C'est une source de référence pour suivre le sujet.",
+      "liens": [
+        ["AI Index Report 2026 (PDF)", "https://hai.stanford.edu/assets/files/ai_index_report_2026.pdf"]
+      ]
+    },
+    {
+      "domaine": "IA et monde du travail",
+      "titre": "Perspectives de l'économie mondiale, juillet 2026 : entre guerre et technologie",
+      "resume": "La mise à jour de juillet 2026 du FMI s'intitule « Global Economy in Crosscurrents of War and Technology ». Elle replace l'IA dans le cadre plus large de la croissance mondiale, avec une vue d'ensemble que ne donnent pas les études sur l'emploi seules.",
+      "liens": [
+        ["FMI, WEO juillet 2026", "https://www.elibrary.imf.org/display/book/9798229047999/9798229047999.xml"]
+      ]
+    },
+    {
+      "domaine": "Sport",
+      "titre": "Tendinopathie d'Achille : les injections à haut volume ne marchent pas mieux qu'un placebo",
+      "resume": "Essai randomisé de l'Université Monash (Australie) sur 192 personnes, publié dans le BMJ le 28 oct. 2026. À 12 mois, les injections à haut volume, avec ou sans corticoïde, n'ont pas amélioré la douleur ni la fonction par rapport à un faux traitement. Avec corticoïde, un bénéfice à court terme est apparu, mais les résultats à plus long terme étaient moins bons.",
+      "liens": [
+        ["BMJ 2026, essai Inject (accès libre)", "https://www.bmj.com/content/395/bmj-2026-100807"]
+      ]
+    }
+  ]
+}
