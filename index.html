@@ -30,10 +30,15 @@ nav button{flex:1;padding:0 2px;font-size:13px;border:0;border-radius:0;min-heig
 nav button[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px var(--ink)}
 .msg{background:#eef2ff;border-radius:12px;padding:10px 14px;font-size:14px}
 footer{font-size:13px;color:var(--mut);text-align:center;padding-top:16px}
-.une{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.une{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:none;flex-direction:column;gap:12px}
+.une.ouvert{display:flex}
 .une article{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
 .stats{gap:14px}.stats button{min-height:32px;padding:0}
-@media(min-width:1000px){.une{position:fixed;right:20px;top:20px;width:300px;max-height:calc(100vh - 110px);overflow:auto}}
+.teaser{border-color:var(--blue)}
+.dom{text-align:left;border-color:var(--line);min-height:64px;flex-direction:row;align-items:center;justify-content:space-between}
+.dom .arrow{font-size:22px;color:var(--mut)}
+.likemsg{color:var(--blue);font-size:13px}
+@media(min-width:1000px){.une,.une.ouvert{display:flex;position:fixed;right:20px;top:20px;width:300px;max-height:calc(100vh - 110px);overflow:auto}.teaser{display:none}}
 </style>
 </head>
 <body>
@@ -52,8 +57,8 @@ const store = {
   set(v){ try { localStorage.setItem('tamis', JSON.stringify(v)); } catch {} }
 };
 const saved = store.get();
-const S = { view:'home', back:'home', card:null, i:0, user:null, ready:false, pseudo:'', topics:saved.topics||[], favs:saved.favs||[], items:[], saves:[], mode:'signup', msg:'' };
-let UNE = null, SEM = null, STATS = {}, TOTAL = null;
+const S = { view:'home', back:'home', card:null, i:0, user:null, ready:false, pseudo:'', topics:saved.topics||[], favs:saved.favs||[], items:[], saves:[], mode:'signup', msg:'', domain:null, n:5, uneOpen:false };
+let UNE = null, SEM = null, STATS = {}, TOTAL = null, LIKEMSG = null;
 
 // Construit le DOM sans innerHTML : les textes saisis ne sont jamais interprétés.
 function h(tag, props, ...kids){
@@ -65,7 +70,7 @@ function h(tag, props, ...kids){
   el.append(...kids.flat().filter(k => k || k === 0));
   return el;
 }
-const go = (view, extra={}) => { Object.assign(S, {view, msg:''}, extra); render(); scrollTo(0,0); };
+const go = (view, extra={}) => { Object.assign(S, {view, msg:'', n:5}, extra); render(); scrollTo(0,0); };
 const say = msg => { S.msg = msg; render(); };
 
 async function save(){
@@ -103,10 +108,15 @@ function vue(lien){
   try { localStorage.setItem('tamis_vus', JSON.stringify(vus.slice(-500))); } catch {}
   sb.rpc('compter_vue', {p_lien: lien}).then(() => chargerStats());
 }
+function likeNote(lien, text){
+  LIKEMSG = {lien, text}; render();
+  setTimeout(() => { if (LIKEMSG && LIKEMSG.lien === lien) { LIKEMSG = null; render(); } }, 6000);
+}
 async function aimer(lien){
-  if (!S.user) return say('Connecte-toi pour aimer un article.');
+  if (!sb) return likeNote(lien, 'Comptes indisponibles.');
+  if (!S.user) return likeNote(lien, 'Connecte-toi pour aimer.');
   const {error} = await sb.rpc('basculer_like', {p_lien: lien});
-  if (error) return say("Impossible d'enregistrer ton like.");
+  if (error) { console.error(error); return likeNote(lien, 'Like impossible : ' + (error.message || 'erreur')); }
   chargerStats();
 }
 const barre = lien => {
@@ -114,7 +124,8 @@ const barre = lien => {
   return h('div', {class:'row mut stats'},
     h('span', {}, '👁 ' + (s.vues || 0)),
     h('button', {class:'link', 'aria-pressed':String(!!s.aime), 'aria-label':'Aimer cet article', onclick:() => aimer(lien)}, (s.aime ? '♥ ' : '♡ ') + (s.likes || 0)),
-    h('span', {}, '🔖 ' + (s.sauvegardes || 0)));
+    h('span', {}, '🔖 ' + (s.sauvegardes || 0)),
+    LIKEMSG && LIKEMSG.lien === lien && h('span', {class:'likemsg', role:'status'}, LIKEMSG.text));
 };
 
 fetch('une.json?v=' + Date.now()).then(r => r.json()).then(j => { UNE = j; render(); chargerStats(); }).catch(() => {});
@@ -127,41 +138,70 @@ async function sauvegarder(a){
   say('Article sauvegardé dans ton espace.');
   chargerStats();
 }
+const uneOk = () => UNE && UNE.articles && UNE.articles.length && (Date.now() - new Date(UNE.date) <= 30*86400000);
+const artBody = a => [
+  h('span', {class:'tag'}, a.domaine), h('h3', {style:'margin:0'}, a.titre),
+  a.auteurs && h('p', {class:'mut'}, a.auteurs), h('p', {}, a.resume),
+  a.langue === 'en' && h('p', {class:'mut'}, "Résumé de l'auteur, en anglais."),
+  h('div', {class:'row'},
+    h('a', {href:a.lien, target:'_blank', rel:'noopener noreferrer', onclick:() => vue(a.lien)}, "Lire l'article"),
+    h('button', {onclick:() => sauvegarder(a)}, 'Sauvegarder')),
+  barre(a.lien)
+];
 const une = () => {
-  if (!UNE || !UNE.articles || !UNE.articles.length) return null;
-  if (Date.now() - new Date(UNE.date) > 30*86400000) return null;
-  return h('aside', {class:'une'}, h('h2', {}, 'À la une'),
+  if (!uneOk()) return null;
+  return h('aside', {class:'une' + (S.uneOpen ? ' ouvert' : '')}, h('h2', {}, 'À la une'),
     h('p', {class:'mut'}, 'Un article de recherche par domaine, renouvelé chaque jour.'),
-    UNE.articles.map(a => h('article', {},
-      h('span', {class:'tag'}, a.domaine), h('h3', {style:'margin:0'}, a.titre),
-      a.auteurs && h('p', {class:'mut'}, a.auteurs), h('p', {}, a.resume),
-      a.langue === 'en' && h('p', {class:'mut'}, "Résumé de l'auteur, en anglais."),
-      h('div', {class:'row'},
-        h('a', {href:a.lien, target:'_blank', rel:'noopener noreferrer', onclick:() => vue(a.lien)}, "Lire l'article"),
-        h('button', {onclick:() => sauvegarder(a)}, 'Sauvegarder')),
-      barre(a.lien))));
+    UNE.articles.map(a => h('article', {}, artBody(a))));
+};
+const teaser = () => {
+  if (!uneOk()) return null;
+  const a = UNE.articles[0];
+  return h('div', {class:'card teaser'},
+    h('span', {class:'tag'}, 'À la une · ' + a.domaine), h('h2', {}, a.titre),
+    h('div', {class:'row'},
+      h('a', {href:a.lien, target:'_blank', rel:'noopener noreferrer', onclick:() => vue(a.lien)}, "Lire l'article"),
+      h('button', {onclick:() => { S.uneOpen = !S.uneOpen; render(); }}, S.uneOpen ? 'Masquer' : 'Voir les ' + UNE.articles.length + ' articles du jour')));
 };
 
 fetch('semaine.json?v=' + Date.now()).then(r => r.json()).then(j => { SEM = j; render(); chargerStats(); }).catch(() => {});
-const dossiers = () => (SEM?.dossiers || []).filter(d => !S.topics.length || S.topics.includes(d.domaine)).map(d =>
+const dossiersDe = t => (SEM?.dossiers || []).filter(d => d.domaine === t);
+const dossier = d =>
   h('div', {class:'card'}, h('span', {class:'tag'}, d.domaine + ' · dossier de la semaine'), h('h2', {}, d.titre),
     d.auteurs && h('p', {class:'mut'}, d.auteurs), h('p', {}, d.resume),
     d.langue === 'en' && h('p', {class:'mut'}, "Résumé de l'auteur, en anglais."),
     (d.liens || []).map(([n,u]) => h('a', {href:u, target:'_blank', rel:'noopener noreferrer', onclick:() => vue(d.liens[0][1])}, n)),
-    d.liens?.[0]?.[1] && barre(d.liens[0][1])));
+    d.liens?.[0]?.[1] && barre(d.liens[0][1]));
+const uneDe = t => uneOk() ? UNE.articles.filter(a => a.domaine === t) : [];
+const compte = t => CARDS.filter(c => c.topic === t).length + dossiersDe(t).length + uneDe(t).length;
+const domTile = t => { const n = compte(t); return h('button', {class:'card dom', onclick:() => go('domain', {domain:t})},
+  h('span', {}, h('h2', {}, t), n ? h('span', {class:'mut'}, n + (n > 1 ? ' articles' : ' article')) : h('span', {class:'mut'}, 'Bientôt')),
+  h('span', {class:'arrow', 'aria-hidden':'true'}, '›')); };
 
 const views = {
   home: () => [ h('h1', {}, 'Tamis'), h('p', {class:'mut'}, 'Ne garder que le vrai.'),
     h('div', {class:'card'}, h('h2', {}, 'La vie, éclairée par la recherche'),
       h('p', {}, "Ce n'est pas un site d'actualité : nous traitons des questions de la vie, études scientifiques à l'appui."),
       h('button', {onclick:() => go('about')}, 'Qui sommes-nous ?')),
-    une(), chips(),
-    dossiers(), feed().map(tile),
-    (!feed().length && !dossiers().length) && h('p', {class:'mut'}, 'Les articles de ce domaine arrivent bientôt.'),
+    teaser(), une(),
+    h('h2', {style:'margin-top:8px'}, 'Choisis un domaine'),
+    TOPICS.map(domTile),
     !S.user && h('button', {class:'main', onclick:() => go('auth')}, 'Créer mon espace'),
     h('footer', {}, 'Information générale, pas un avis médical. ', h('a', {href:'legal.html'}, 'Mentions légales et confidentialité'),
       h('div', {}, '© 2026 Vincent Potrisa. Tous droits réservés.'),
       TOTAL != null && h('div', {style:'opacity:.55;font-size:12px'}, TOTAL + ' visites')) ],
+
+  domain: () => {
+    const t = S.domain, une_ = uneDe(t), dos = dossiersDe(t), cards = CARDS.filter(c => c.topic === t);
+    const shown = cards.slice(0, S.n);
+    return [ h('div', {class:'row'}, h('button', {onclick:() => go('home')}, '← Domaines')),
+      h('h1', {}, t),
+      une_.map(a => h('div', {class:'card'}, h('span', {class:'tag'}, 'À la une'), artBody(a).slice(1))),
+      dos.map(dossier),
+      shown.map(tile),
+      cards.length > S.n && h('button', {class:'main', onclick:() => { S.n += 5; render(); }}, 'Voir plus (' + (cards.length - S.n) + ')'),
+      (!une_.length && !dos.length && !cards.length) && h('p', {class:'mut'}, 'Les articles de ce domaine arrivent bientôt.') ];
+  },
 
   about: () => [ h('h1', {}, 'Qui sommes-nous ?'),
     h('p', {}, "Tamis est un projet indépendant créé en France. Ce n'est pas un site d'actualité."),
@@ -176,7 +216,7 @@ const views = {
 
   swipe: () => {
     const list = feed(), c = list[S.i];
-    if (!c) return [ h('h2', {}, 'Tu as tout vu.'), h('button', {onclick:() => go('swipe', {i:0})}, 'Recommencer') ];
+    if (!c) return [ chips(), h('h2', {}, 'Tu as tout vu.'), h('button', {onclick:() => go('swipe', {i:0})}, 'Recommencer') ];
     const next = keep => { if (keep && !S.favs.includes(c.id)) { S.favs = [...S.favs, c.id]; save(); } S.i++; render(); };
     let x = null;
     const el = h('div', {class:'card swipe'},
@@ -187,7 +227,7 @@ const views = {
     el.onpointermove = e => { if (x !== null) el.style.transform = `translateX(${e.clientX-x}px)`; };
     el.onpointercancel = () => { x = null; el.style.transform = ''; };
     el.onpointerup = e => { if (x === null) return; const d = e.clientX - x; x = null; el.style.transform = ''; if (d > 70) next(true); else if (d < -70) next(false); };
-    return [ el, h('div', {class:'row'}, h('button', {class:'grow', onclick:() => next(false)}, '← Passer'), h('button', {class:'grow', onclick:() => next(true)}, 'Garder →')) ];
+    return [ chips(), el, h('div', {class:'row'}, h('button', {class:'grow', onclick:() => next(false)}, '← Passer'), h('button', {class:'grow', onclick:() => next(true)}, 'Garder →')) ];
   },
 
   card: () => { const c = S.card; return [
@@ -246,7 +286,13 @@ const views = {
       const {data, error} = signup
         ? await sb.auth.signUp({...creds, options:{data:{pseudo:pseudo.value.trim()}, emailRedirectTo:location.origin}})
         : await sb.auth.signInWithPassword(creds);
-      if (error) return tell(signup ? "Inscription impossible : vérifie l'e-mail et le mot de passe." : 'E-mail ou mot de passe incorrect, ou e-mail non confirmé.');
+      if (error) {
+        const m = (error.message || '').toLowerCase();
+        if (signup) return tell(m.includes('already') ? 'Cet e-mail a déjà un compte. Touche « J\'ai déjà un compte ».' : "Inscription impossible : vérifie l'e-mail et le mot de passe (8 caractères min.).");
+        if (m.includes('confirm')) return tell("Ce compte n'a pas été confirmé. Crée-le à nouveau ou contacte le support.");
+        if (m.includes('invalid')) return tell('Mot de passe incorrect, ou aucun compte avec cet e-mail.');
+        return tell('Connexion impossible : ' + error.message);
+      }
       if (signup && !data.session) tell('Regarde ta boîte mail pour confirmer ton adresse.');
     }}, signup && pseudo, email, pw,
       signup && h('label', {class:'mut'}, ok, " J'ai 15 ans ou plus et j'accepte les ", h('a', {href:'legal.html'}, 'conditions'), '.'),
@@ -288,7 +334,7 @@ async function deleteAccount(){
 function render(){
   document.getElementById('app').replaceChildren(...[S.msg && h('p', {class:'msg', role:'status'}, S.msg), views[S.view]()].flat(3).filter(Boolean));
   document.getElementById('nav').replaceChildren(...[['home','Accueil'],['swipe','Swiper'],['space','Mon espace'],['about','À propos']].map(([v,l]) =>
-    h('button', {'aria-current':S.view===v && 'page', onclick:() => go(v)}, l)));
+    h('button', {'aria-current':(S.view===v || (v==='home' && S.view==='domain')) && 'page', onclick:() => go(v)}, l)));
 }
 
 async function load(user){
