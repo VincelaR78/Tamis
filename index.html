@@ -8,7 +8,6 @@
 <style>
 :root{--ink:#111827;--mut:#4b5563;--line:#d1d5db;--bg:#f6f7f9;--blue:#1d4ed8}
 *{box-sizing:border-box}
-  <script src="pro.js"></script>
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 main{max-width:620px;margin:0 auto;padding:20px 16px 110px;display:flex;flex-direction:column;gap:12px}
 h1{margin:0;font-size:34px;line-height:1.1}h2{margin:0;font-size:20px;line-height:1.3}h3{margin:8px 0 0;font-size:15px}
@@ -31,6 +30,9 @@ nav button{flex:1;padding:0 2px;font-size:13px;border:0;border-radius:0;min-heig
 nav button[aria-current=page]{color:var(--ink);box-shadow:inset 0 3px var(--ink)}
 .msg{background:#eef2ff;border-radius:12px;padding:10px 14px;font-size:14px}
 footer{font-size:13px;color:var(--mut);text-align:center;padding-top:16px}
+.une{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.une article{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+@media(min-width:1000px){.une{position:fixed;right:20px;top:20px;width:300px;max-height:calc(100vh - 110px);overflow:auto}}
 </style>
 </head>
 <body>
@@ -49,7 +51,7 @@ const store = {
   set(v){ try { localStorage.setItem('tamis', JSON.stringify(v)); } catch {} }
 };
 const saved = store.get();
-const S = { view:'home', back:'home', card:null, i:0, user:null, ready:false, pseudo:'', topics:saved.topics||[], favs:saved.favs||[], items:[], mode:'signup', msg:'' };
+const S = { view:'home', back:'home', card:null, i:0, user:null, ready:false, pseudo:'', topics:saved.topics||[], favs:saved.favs||[], items:[], saves:[], mode:'signup', msg:'' };
 
 // Construit le DOM sans innerHTML : les textes saisis ne sont jamais interprétés.
 function h(tag, props, ...kids){
@@ -79,12 +81,35 @@ const tile = c => h('button', {class:'card', style:'text-align:left;border-color
   h('span', {class:'tag'}, c.topic), h('h2', {}, c.fr));
 const chips = () => h('div', {class:'row chips'}, TOPICS.map(t => h('button', {'aria-pressed':String(S.topics.includes(t)), onclick:() => toggleTopic(t)}, t)));
 
+let UNE = null;
+fetch('une.json?v=' + Date.now()).then(r => r.json()).then(j => { UNE = j; render(); }).catch(() => {});
+async function sauvegarder(a){
+  if (!S.user) return say('Connecte-toi pour sauvegarder cet article.');
+  const {error} = await sb.from('articles_sauvegardes').insert({user_id:S.user.id, domaine:a.domaine, titre:a.titre, resume:a.resume, lien:a.lien});
+  if (error && error.code !== '23505') return say('Sauvegarde impossible.');
+  const r = await sb.from('articles_sauvegardes').select().order('sauvegarde_le', {ascending:false});
+  if (!r.error) S.saves = r.data;
+  say('Article sauvegardé dans ton espace.');
+}
+const une = () => {
+  if (!UNE || !UNE.articles || !UNE.articles.length) return null;
+  if (Date.now() - new Date(UNE.date) > 30*86400000) return null;
+  return h('aside', {class:'une'}, h('h2', {}, 'À la une'),
+    h('p', {class:'mut'}, 'Un article de recherche par domaine, renouvelé chaque jour.'),
+    UNE.articles.map(a => h('article', {},
+      h('span', {class:'tag'}, a.domaine), h('h3', {style:'margin:0'}, a.titre),
+      a.auteurs && h('p', {class:'mut'}, a.auteurs), h('p', {}, a.resume),
+      h('div', {class:'row'},
+        h('a', {href:a.lien, target:'_blank', rel:'noopener noreferrer'}, "Lire l'article"),
+        h('button', {onclick:() => sauvegarder(a)}, 'Sauvegarder')))));
+};
+
 const views = {
   home: () => [ h('h1', {}, 'Tamis'), h('p', {class:'mut'}, 'Ne garder que le vrai.'),
     h('div', {class:'card'}, h('h2', {}, 'La vie, éclairée par la recherche'),
       h('p', {}, "Ce n'est pas un site d'actualité : nous traitons des questions de la vie, études scientifiques à l'appui."),
       h('button', {onclick:() => go('about')}, 'Qui sommes-nous ?')),
-    chips(), feed().map(tile),
+    une(), chips(), feed().map(tile),
     !S.user && h('button', {class:'main', onclick:() => go('auth')}, 'Créer mon espace'),
     h('footer', {}, 'Information générale, pas un avis médical. ', h('a', {href:'legal.html'}, 'Mentions légales et confidentialité'),
       h('div', {}, '© 2026 Vincent Potrisa. Tous droits réservés.')) ],
@@ -148,6 +173,7 @@ const views = {
             S.items = S.items.filter(x => x.id !== it.id); render(); }}, 'Supprimer'))));
     } else out.push(h('div', {class:'card'}, h('p', {}, sb ? 'Crée ton espace pour retrouver tes sujets partout, avec tes liens et tes notes.' : 'Les comptes ouvrent bientôt. Tes sujets gardés restent sur cet appareil.'),
       sb && h('button', {class:'main', onclick:() => go('auth')}, 'Créer mon espace ou me connecter')));
+    if (S.user && S.saves.length) out.push(h('h3', {}, 'Mes articles sauvegardés'), S.saves.map(s => h('div', {class:'card'}, h('span', {class:'tag'}, s.domaine), h('h3', {style:'margin:0'}, s.titre), s.resume && h('p', {}, s.resume), h('a', {href:s.lien, target:'_blank', rel:'noopener noreferrer'}, "Lire l'article"))));
     out.push(h('h3', {}, 'Mes sujets gardés'), favs.length ? favs.map(tile) : h('p', {class:'mut'}, 'Aucun pour le moment. Touche ☆ sur un sujet.'));
     if (S.user) out.push(h('div', {class:'row'},
       h('button', {class:'link', onclick:() => sb.auth.signOut()}, 'Me déconnecter'),
@@ -199,7 +225,7 @@ const views = {
 };
 
 function exportData(){
-  const data = {email:S.user.email, pseudo:S.pseudo, sujets:S.topics, gardes:S.favs, liensEtNotes:S.items};
+  const data = {email:S.user.email, pseudo:S.pseudo, sujets:S.topics, gardes:S.favs, liensEtNotes:S.items, articlesSauvegardes:S.saves};
   const a = h('a', {href:URL.createObjectURL(new Blob([JSON.stringify(data,null,2)], {type:'application/json'})), download:'mes-donnees-tamis.json'});
   a.click();
 }
@@ -218,16 +244,17 @@ function render(){
 
 async function load(user){
   const guest = store.get();
-  const [p, it] = await Promise.all([
+  const [p, it, sv] = await Promise.all([
     sb.from('profiles').select().eq('id', user.id).maybeSingle(),
-    sb.from('items').select().order('created_at', {ascending:false})
+    sb.from('items').select().order('created_at', {ascending:false}),
+    sb.from('articles_sauvegardes').select().order('sauvegarde_le', {ascending:false})
   ]);
   if (S.user?.id !== user.id) return;
   if (p.error || it.error) return say('Impossible de charger ton espace. Recharge la page.');
   S.pseudo = p.data?.pseudo || user.user_metadata?.pseudo || user.user_metadata?.full_name?.split(' ')[0]?.slice(0,30) || '';
   S.topics = p.data?.topics?.length ? p.data.topics : (guest.topics || []);
   S.favs = [...new Set([...(p.data?.favs || []), ...(guest.favs || [])])];
-  S.items = it.data; S.ready = true;
+  S.items = it.data; S.saves = sv.data || []; S.ready = true;
   store.set({});
   await save(); render();
 }
@@ -235,7 +262,7 @@ async function load(user){
 if (sb) sb.auth.onAuthStateChange((event, session) => setTimeout(() => {
   if (event === 'PASSWORD_RECOVERY') { S.user = session.user; load(session.user); return go('newpw'); }
   if (session && S.user?.id !== session.user.id) { S.user = session.user; S.ready = false; load(session.user); if (S.view === 'auth') go('space'); }
-  if (event === 'SIGNED_OUT') { Object.assign(S, {user:null, ready:false, pseudo:'', topics:[], favs:[], items:[]}); store.set({}); go('home'); }
+  if (event === 'SIGNED_OUT') { Object.assign(S, {user:null, ready:false, pseudo:'', topics:[], favs:[], items:[], saves:[]}); store.set({}); go('home'); }
 }, 0));
 render();
 </script>
