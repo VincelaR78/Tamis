@@ -105,13 +105,22 @@ const une = () => {
         h('button', {onclick:() => sauvegarder(a)}, 'Sauvegarder')))));
 };
 
+let SEM = null;
+fetch('semaine.json?v=' + Date.now()).then(r => r.json()).then(j => { SEM = j; render(); }).catch(() => {});
+const dossiers = () => (SEM?.dossiers || []).filter(d => !S.topics.length || S.topics.includes(d.domaine)).map(d =>
+  h('div', {class:'card'}, h('span', {class:'tag'}, d.domaine + ' · dossier de la semaine'), h('h2', {}, d.titre),
+    d.auteurs && h('p', {class:'mut'}, d.auteurs), h('p', {}, d.resume),
+    d.langue === 'en' && h('p', {class:'mut'}, "Résumé de l'auteur, en anglais."),
+    (d.liens || []).map(([n,u]) => h('a', {href:u, target:'_blank', rel:'noopener noreferrer'}, n))));
+
 const views = {
   home: () => [ h('h1', {}, 'Tamis'), h('p', {class:'mut'}, 'Ne garder que le vrai.'),
     h('div', {class:'card'}, h('h2', {}, 'La vie, éclairée par la recherche'),
       h('p', {}, "Ce n'est pas un site d'actualité : nous traitons des questions de la vie, études scientifiques à l'appui."),
       h('button', {onclick:() => go('about')}, 'Qui sommes-nous ?')),
     une(), chips(),
-    feed().length ? feed().map(tile) : h('p', {class:'mut'}, 'Les fiches de ce domaine arrivent bientôt. Retrouve déjà les articles À la une.'),
+    dossiers(), feed().map(tile),
+    (!feed().length && !dossiers().length) && h('p', {class:'mut'}, 'Les articles de ce domaine arrivent bientôt.'),
     !S.user && h('button', {class:'main', onclick:() => go('auth')}, 'Créer mon espace'),
     h('footer', {}, 'Information générale, pas un avis médical. ', h('a', {href:'legal.html'}, 'Mentions légales et confidentialité'),
       h('div', {}, '© 2026 Vincent Potrisa. Tous droits réservés.')) ],
