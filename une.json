@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "articles": [
     {
       "domaine": "Vieillissement",
@@ -35,27 +35,27 @@
     },
     {
       "domaine": "Bien-être",
-      "titre": "Digitally Delivered Mental Health Interventions for Nursing Students: A Systematic Review",
-      "auteurs": "Ji-Won Yang · Journal of the Korea Academia-Industrial cooperation Society · 2026-11-30",
-      "resume": "This systematic review examined digitally delivered mental health interventions for nursing students. CINAHL Complete, PubMed, Scopus, RISS, and DBpia were searched for studies published from January 1, 2021, to July 30, 2026. The 21 studies included in the review comprised 11 randomized controlled trials, 3 non-randomized controlled studies, and 7 single-group pretest-posttest studies.",
+      "titre": "The Influence of Diet and Physical Activity On Lifestyle and Wellbeing",
+      "auteurs": "Harsh Kumar · Lovely Professional University · Iconic Research and Engineering Journals · 2026-11-30",
+      "resume": "Good diet and exercise can both have a key effect in leading a healthy lifestyle. Within our current society there are growing issues surrounding people’s diets – namely the increased intake of processed foods and more people not exercising enough and leading sedentary lifestyles.",
       "langue": "en",
-      "lien": "https://doi.org/10.5762/kais.2026.27.11.423"
+      "lien": "https://doi.org/10.64388/ire1725981"
     },
     {
       "domaine": "IA et monde du travail",
-      "titre": "The impact of generative artificial intelligence on the labour market",
-      "auteurs": "Olena Petukhova · Economy and Entrepreneurship · 2026-11-30",
-      "resume": "The article examines the impact of generative artificial intelligence on employment and the specifics of technological unemployment in Ukraine during the war. The effectiveness of replacement, productivity, and the creation of new tasks under the influence of the integration of artificial intelligence into business processes are distinguished.",
+      "titre": "ARTIFICIAL INTELLIGENCE AND THE FUTURE OF EMPLOYMENT: WILL MACHINES REPLACE HUMAN WORKERS?",
+      "auteurs": "Rajabova Jasmina · Karakalpak State University · IQRO · 2026-12-21",
+      "resume": "This article analyses the influence of artificial intelligence on employment and asks whether machines will replace human workers in the coming decades. Modern algorithms now carry out cognitive tasks that were previously the exclusive domain of human beings, which makes technological unemployment a central topic of economic science.",
       "langue": "en",
-      "lien": "https://doi.org/10.33111/ee.2026.57.pietukhovao"
+      "lien": "https://openalex.org/W7254063980"
     },
     {
       "domaine": "Sport",
-      "titre": "Physical activity, exercise training and rehabilitation in subjects with chronic obstructive pulmonary disease",
-      "auteurs": "Margareta Emtner · Uppsala University · Upsala Journal of Medical Sciences · 2026-12-15",
-      "resume": "The levels of physical activity (PA) and exercise capacity are low in subjects with chronic obstructive pulmonary disease (COPD). Both low PA level and decreased exercise capacity are independent predictors of morbidity and mortality. PA and exercise interventions are beneficial and recommended in guidelines.",
+      "titre": "The “good stress” of physical activity and exercise in successful aging",
+      "auteurs": "Eleni Zigkiri, George Soulis, Anastasia Koutsouri et coll. · University of Thessaly, Henry Dunant Hospital · Longevity Science and Medicine · 2026-11-17",
+      "resume": "Aging is accompanied by chronic, low-grade systemic inflammation associated with sarcopenia, cognitive decline and chronic noncommunicable diseases. Skeletal muscle -the largest endocrine organ in the body- secretes molecules named myokines which act as messengers facilitating muscle-organ crosstalk, contributing to systemic homeostasis.",
       "langue": "en",
-      "lien": "https://doi.org/10.48101/ujms.v131.14734"
+      "lien": "https://doi.org/10.1016/j.longsc.2026.100006"
     }
   ]
 }
