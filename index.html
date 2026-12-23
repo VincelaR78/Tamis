@@ -188,7 +188,6 @@ const views = {
     TOPICS.map(domTile),
     !S.user && h('button', {class:'main', onclick:() => go('auth')}, 'Créer mon espace'),
     h('footer', {}, 'Information générale, pas un avis médical. ', h('a', {href:'legal.html'}, 'Mentions légales et confidentialité'),
-      h('div', {}, '© 2026 Vincent Potrisa. Tous droits réservés.'),
       TOTAL != null && h('div', {style:'opacity:.55;font-size:12px'}, TOTAL + ' visites')) ],
 
   domain: () => {
