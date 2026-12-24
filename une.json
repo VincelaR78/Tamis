@@ -1,61 +1,61 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "articles": [
     {
       "domaine": "Vieillissement",
-      "titre": "Amyloid and Tau Associations with Longitudinal White Matter Diffusion MRI Trajectories in Older Adults",
-      "auteurs": "Yuto Uchida, Sora Ikegami, Shuhei Tomoshige et coll. · Johns Hopkins University, Nagoya City University · Imaging Neuroscience · 2026-12-02",
-      "resume": "White matter microstructural decline accompanies aging, but how Alzheimer’s disease biomarkers and clinical progression relate to its longitudinal trajectories remains unclear. We investigated whether amyloid positivity, tau positivity, and progression to cognitive impairment were associated with steeper diffusion MRI changes in initially cognitively unimpaired older adults.",
+      "titre": "Eye Tracking in Aging: Challenges, Best Practices, and Novel Frontiers",
+      "auteurs": "Alayna Shoenfelt, Derek M. Isaacowitz, Natalie C. Ebner · University of Florida, Washington University in St. Louis · ACM Transactions on Applied Perception · 2026-12-10",
+      "resume": "Adults aged 65 and older are the fastest growing population demographic. Standard, stationary eye tracking has been used to test for age differences in attention and cognition toward understanding decline trajectories and identifying ways to enhance functioning into late life.",
       "langue": "en",
-      "lien": "https://doi.org/10.1162/imag.a.1515"
+      "lien": "https://doi.org/10.1145/3733834"
     },
     {
       "domaine": "Histoire et géopolitique",
-      "titre": "Reseña de: Patiño Villa, Carlos Alberto: La guerra global invisible. Ucrania, el mundo y el retorno de los imperios",
-      "auteurs": "Isidro Sepúlveda Muñoz · Universidad Nacional de Educación a Distancia · Espacio Tiempo y Forma Serie V Historia Contemporánea · 2026-12-10",
-      "resume": "Reseña de: Patiño Villa, Carlos Alberto: La guerra global invisible. Ucrania, el mundo y el retorno de los imperios. Bogotá, Editorial Crítica, 2025, 434 pp., ISBN: 978-628-7571-52-5.",
+      "titre": "SAVREMENI RATOVI U USLOVIMA TEHNOLOŠKIH I GEOPOLITIČKIH PROMJENA",
+      "auteurs": "Faruk Kozić · SPOZNAJA · 2026-12-21",
+      "resume": "Ovaj rad se bavi aktuelnim društvenim, političkim i sigurnosnim aspektima savremenih ratova i promjenama u karakteru ratovanja, a to se reflektuje na našu stvarnost. Cilj rada je analiza savremenih ratova i nastojanje da se u zajedničkom okviru razmotre hubridno i kibernetičko ratovanje, primjena vještačke inteligencije i autonomnih sistema i njihove šire društvene i političke posljedice.",
       "langue": "en",
-      "lien": "https://doi.org/10.5944/etfv.38.2026.49644"
+      "lien": "https://doi.org/10.65368/spoznaja202601088"
     },
     {
       "domaine": "Finance",
-      "titre": "Integrating bibliometric analysis and TCCM review in climate risk and sustainable investment research",
-      "auteurs": "Althaf K Umar, M. Muthumeenakshi · Vellore Institute of Technology University · Discover Sustainability · 2026-12-06",
-      "resume": "Climate risk has evolved from an environmental concern into a significant factor that influences asset pricing, portfolio allocation, and financial stability. However, research addressing the relationship between climate risk and sustainable investment is fragmented across different domains.",
+      "titre": "Indonesia’s Financial Stability Toward 2029: A Review of Fiscal, Monetary, and Macroprudential Policy Coordination",
+      "auteurs": "Fathir Zamzami Ferianto, Sarpini Sarpini · Universitas Islam Negeri Profesor Kiai Haji Saifuddin Zuhri Purwokerto · Journal of Economic and Business Advancement · 2026-12-18",
+      "resume": "This study examines the interaction of fiscal, monetary, and macroprudential policies in supporting Indonesia’s financial stability toward 2029 and develops an integrated framework for assessing policy coordination.",
       "langue": "en",
-      "lien": "https://doi.org/10.1007/s43621-026-05463-0"
+      "lien": "https://doi.org/10.65310/mwvp5232"
     },
     {
       "domaine": "Médecine",
-      "titre": "Milrinone and Oxygenation in Congenital Diaphragmatic Hernia: A Randomized Clinical Trial",
-      "auteurs": "Satyan Lakshminrusimha, Bradley A. Yoder, Dhuly Chowdhury et coll. · UC Davis Children's Hospital, University of Utah · JAMA Network Open · 2026-12-15",
-      "resume": "Importance: Congenital diaphragmatic hernia (CDH) is associated with ventricular dysfunction and hypoxemia resistant to inhaled nitric oxide (iNO). Milrinone improves ventricular function and is a pulmonary vasodilator. Objective: To ascertain if milrinone, when compared with 5% dextrose (placebo) improves oxygenation and survival without extracorporeal life support (ECLS) in CDH.",
+      "titre": "A quantitative approach to evidence triangulation: development of a framework to address rigour and relevance",
+      "auteurs": "Chin Yang Shapland, Joshua A. Bell, Maria Carolina Borges et coll. · University of Bristol, MRC Integrative Epidemiology Unit · European Journal of Epidemiology · 2026-11-16",
+      "resume": "Triangulation is an approach to strengthen causal inference by integrating evidence from multiple sources. Most studies using triangulation have qualitatively examined whether different studies agree upon the presence of a causal effect, rather than estimated the effect by quantitatively integrating results. Here, we develop a framework for quantitative triangulation.",
       "langue": "en",
-      "lien": "https://doi.org/10.1001/jamanetworkopen.2026.49055"
+      "lien": "https://doi.org/10.1007/s10654-026-01484-1"
     },
     {
       "domaine": "Bien-être",
-      "titre": "The Influence of Diet and Physical Activity On Lifestyle and Wellbeing",
-      "auteurs": "Harsh Kumar · Lovely Professional University · Iconic Research and Engineering Journals · 2026-11-30",
-      "resume": "Good diet and exercise can both have a key effect in leading a healthy lifestyle. Within our current society there are growing issues surrounding people’s diets – namely the increased intake of processed foods and more people not exercising enough and leading sedentary lifestyles.",
+      "titre": "24-hour movement behaviors and mental health in university students: descriptive data and cluster analysis of European data",
+      "auteurs": "Alyzée Lebas, Julien E. Bois, Alberto Aibar Solana et coll. · Université de Pau et des Pays de l'Adour, Universidad de Zaragoza · BMC Psychology · 2026-12-11",
+      "resume": "In the post-pandemic context, university students’ mental health has emerged as a major global public health concern. The university years are characterized by increased psychological vulnerability and the adoption of health behaviors that tend to persist over time, notably declining physical activity and rising sedentary behavior after entering university.",
       "langue": "en",
-      "lien": "https://doi.org/10.64388/ire1725981"
+      "lien": "https://doi.org/10.1186/s40359-026-06110-z"
     },
     {
       "domaine": "IA et monde du travail",
-      "titre": "ARTIFICIAL INTELLIGENCE AND THE FUTURE OF EMPLOYMENT: WILL MACHINES REPLACE HUMAN WORKERS?",
-      "auteurs": "Rajabova Jasmina · Karakalpak State University · IQRO · 2026-12-21",
-      "resume": "This article analyses the influence of artificial intelligence on employment and asks whether machines will replace human workers in the coming decades. Modern algorithms now carry out cognitive tasks that were previously the exclusive domain of human beings, which makes technological unemployment a central topic of economic science.",
+      "titre": "Mapping the Impact of Artificial Intelligence on Modern Civilization: Insights from a Scientometric Study",
+      "auteurs": "Md. Monowar Uddin Talukdar, Khayrul Alam, Sheikh Md Faysal et coll. · Montclair State University, Maharishi International University · Archives of Current Research International · 2026-12-07",
+      "resume": "Artificial intelligence (AI) has become increasingly relevant to contemporary society, influencing research across healthcare, education, governance, economic development and environmental sustainability. This study offers a multidisciplinary examination of the effects of artificial intelligence (AI) across multiple societal sectors to enhance understanding of this innovation.",
       "langue": "en",
-      "lien": "https://openalex.org/W7254063980"
+      "lien": "https://doi.org/10.9734/acri/2026/v26i122322"
     },
     {
       "domaine": "Sport",
-      "titre": "The “good stress” of physical activity and exercise in successful aging",
-      "auteurs": "Eleni Zigkiri, George Soulis, Anastasia Koutsouri et coll. · University of Thessaly, Henry Dunant Hospital · Longevity Science and Medicine · 2026-11-17",
-      "resume": "Aging is accompanied by chronic, low-grade systemic inflammation associated with sarcopenia, cognitive decline and chronic noncommunicable diseases. Skeletal muscle -the largest endocrine organ in the body- secretes molecules named myokines which act as messengers facilitating muscle-organ crosstalk, contributing to systemic homeostasis.",
+      "titre": "A complementary approach in the treatment of schizophrenia: physical activity and exercise",
+      "auteurs": "Muammer ÇORUM · Necmettin Erbakan University · The Annals of Clinical and Analytical Medicine · 2026-12-01",
+      "resume": "Aim This review aims to synthesize current evidence regarding the psychiatric, neurobiological, and physical health effects of physical activity and structured exercise interventions in individuals with schizophrenia. Methods A narrative review of randomized controlled trials, meta-analyses, and systematic reviews evaluating aerobic, resistance, and mind–body exercise interventions in schizophrenia spectrum disorders was conducted.",
       "langue": "en",
-      "lien": "https://doi.org/10.1016/j.longsc.2026.100006"
+      "lien": "https://doi.org/10.4328/acam.50072"
     }
   ]
 }
